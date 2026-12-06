@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiederholung Natur und Mensch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: Lernen, ruhig und ermutigend, klare Rückmeldung
+   IDEA ein Lernpfad durch die Landschaft: fünf Wegmarken wie auf einem Naturlehrpfad
+   PICTURE lila Hügelland mit Wald, ein Pfad mit fünf Stationsmarken, die sich beim Lösen füllen
+   COLOUR Ethik-Lila als Grund und Leitfarbe, helles Lila für Karten, Sonnengelb für erledigte Marken, Grün/Rot nur für richtig/falsch
+   TYPE Lexend für Überschriften, Atkinson Hyperlegible für Text
+   LAYOUT Kopfband mit Titel und Pfad über die volle Breite; darunter Stationen in einer ruhigen Spalte, Aufgabenkarten im Raster */
+:root{color-scheme:light dark;
+--bg:light-dark(#faf8fd,#16111d);--ink:light-dark(#1e1528,#eee8f6);--mute:light-dark(#5f5470,#b8acc9);
+--card:light-dark(#ffffff,#211a2c);--line:light-dark(#ddd2ea,#3a2f4a);--soft:light-dark(#efe8f7,#2a2038);
+--d:light-dark(#5b2a86,#c7a8ec);--band:#3d1b5e;--sun:#f4c542;
+--ok:light-dark(#1f7a4d,#6fd39f);--okbg:light-dark(#e3f4ea,#173326);--no:light-dark(#b3261e,#ff8a80);--nobg:light-dark(#fbe7e5,#3a1c1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+.hero{background:var(--band);color:#fff;padding:clamp(22px,4vw,40px) max(5vw,16px) 0}
+.hero .top{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:end;justify-content:space-between}
+.hero h1{font-size:clamp(32px,5vw,48px);font-weight:700}
+.hero p{margin:6px 0 0;color:#e2d4f3;max-width:60ch}
+.stand{font-family:Lexend,sans-serif;font-size:15px;color:#e2d4f3;white-space:nowrap}
+.stand b{font-size:clamp(28px,4vw,40px);color:var(--sun);font-weight:700;margin-right:6px}
+.fig{position:relative;height:190px;max-width:1100px;margin:8px auto 0}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig a{cursor:pointer}
+main{max-width:1100px;margin:0 auto;padding:8px max(5vw,16px) 48px}
+.st{padding-top:36px;scroll-margin-top:12px}
+.sthead{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between;border-bottom:3px solid var(--d);padding-bottom:8px;margin-bottom:14px}
+.sthead h2{font-size:clamp(24px,3vw,32px);color:var(--d)}
+.sthead h2 span{display:inline-grid;place-items:center;width:1.4em;height:1.4em;border-radius:50%;background:var(--d);color:var(--bg);font-size:.75em;margin-right:10px;vertical-align:.12em}
+.cnt{font-family:Lexend,sans-serif;font-size:15px;color:var(--mute);white-space:nowrap}
+.intro{color:var(--mute);margin:0 0 14px;max-width:75ch}
+.ab{font-size:14px;color:var(--mute);font-style:italic}
+h3{font-size:19px;margin:22px 0 10px;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card.done{border-color:var(--ok)}
+.q{margin:0 0 10px;font-weight:700}
+.who{font-family:Lexend,sans-serif;font-weight:600;color:var(--d);margin:0 0 4px}
+.quote{margin:0 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts+.lbl{margin-top:12px}
+.lbl{font-size:14px;color:var(--mute);margin:0 0 6px}
+button{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;text-align:left;line-height:1.3}
+button:hover{border-color:var(--d)}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+button.no{background:var(--nobg);border-color:var(--no);color:var(--no);text-decoration:line-through}
+button:disabled{cursor:default}
+button.main{background:var(--d);color:var(--bg);border-color:var(--d);font-weight:700}
+.fb{margin:10px 0 0;font-size:15px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.fb b{font-weight:700}
+.exp{color:var(--ink);font-weight:400}
+.mc{display:grid;gap:8px}
+.mc button{width:100%}
+.cloze{line-height:2.4}
+select{font:inherit;font-size:16px;min-height:40px;padding:4px 8px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+select.ok{border-color:var(--ok);background:var(--okbg)}select.no{border-color:var(--no);background:var(--nobg)}
+textarea{width:100%;min-height:150px;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+details{margin-top:10px;background:var(--soft);border-radius:10px;padding:10px 14px}
+summary{cursor:pointer;font-weight:700;color:var(--d);min-height:32px}
+ul{margin:8px 0 0;padding-left:1.2em}li{margin:4px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.blocks{display:grid;gap:8px}
+.blocks button{width:100%;display:grid;grid-template-columns:2.2em 1fr;gap:8px;align-items:start}
+.num{display:grid;place-items:center;width:1.8em;height:1.8em;border-radius:50%;border:1.5px solid var(--line);font-family:Lexend,sans-serif;font-size:14px}
+.picked .num{background:var(--d);color:var(--bg);border-color:var(--d)}
+.role{display:block;font-size:13px;color:var(--ok);font-weight:700;margin-bottom:2px}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.checks input{width:22px;height:22px;margin-top:2px;accent-color:var(--d);flex:none}
+.model p{margin:10px 0 0;padding-left:12px;border-left:3px solid var(--d)}
+.model .role{color:var(--d)}
+.scen{background:var(--soft);border-left:4px solid var(--d);padding:12px 16px;border-radius:0 10px 10px 0;margin:0 0 14px;max-width:80ch}
+.sum{margin-top:40px;background:var(--card);border:2px solid var(--d);border-radius:14px;padding:18px 20px}
+.sum h2{color:var(--d);font-size:26px;margin-bottom:12px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:8px 0}
+.track{height:12px;background:var(--soft);border-radius:6px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--d);border-radius:6px;transition:width .4s}
+.pct{text-align:right;font-variant-numeric:tabular-nums;font-family:Lexend,sans-serif;font-size:15px}
+.tip{font-size:14px;color:var(--mute);margin:-2px 0 8px}
+.reset{margin-top:16px;font-size:15px}
+.note{font-size:14px;color:var(--mute);margin-top:6px}
+@media(max-width:600px){.fig{height:150px}.bar{grid-template-columns:minmax(0,1fr) 3.5em}.bar .track{grid-column:1/-1;grid-row:2}body{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="top">
+    <div>
+      <h1>Natur und Mensch</h1>
+      <p>Wiederholung für die Klassenarbeit · Ethik 10 · fünf Stationen mit Selbstkontrolle</p>
+    </div>
+    <div class="stand"><b id="gpct">0 %</b>gelöst</div>
+  </div>
+  <div class="fig"><svg id="trail" role="img" aria-label="Lernpfad mit fünf Stationen"></svg></div>
+</header>
+
+<main id="app"></main>
+
+<script>
+{
+const MB = ["Tier unter Tieren","Träger von Moral","Homo symbolicus","Homo faber","Homo oeconomicus","Krone der Schöpfung"];
+const BG = ["Natur","Artefakt","Kultur","Wildnis","Landschaft","Umwelt"];
+const MA = ["unangepasst","unspezialisiert","organisch mittellos","unentwickelt / primitiv"];
+const AB = {
+  begr:"AB „Natur und Mensch – Wichtige Begriffe“",
+  mb:"AB „Natur und Mensch – Menschenbilder“",
+  geh:"AB „Natur und Mensch – Der Mensch als Mängelwesen“",
+  um:"AB „Menschenbilder und der Umgang mit der Natur“"
+};
+
+const S = [
+{id:"begriffe",short:"Begriffe",title:"Wichtige Begriffe",ab:AB.begr,
+ intro:"Zu welchem Begriff passt das Beispiel am besten? Tippe auf deine Antwort.",
+ blocks:[{type:"choice",opts:BG,items:[
+  ["Ein Märchen, das Großeltern ihren Enkeln erzählen",2,"Erzählungen und Märchen gehören zu den geistigen Errungenschaften einer Gesellschaft, also zur Kultur."],
+  ["Ein Smartphone",1,"Ein Artefakt ist ein einzelner Gegenstand, der vom Menschen künstlich erzeugt wurde."],
+  ["Ein Tal, das ein Gletscher über Jahrtausende geformt hat",4,"Auch das ist Landschaft: Land, das durch Vorgänge der belebten und unbelebten Natur gestaltet wurde."],
+  ["Ein Vulkanausbruch auf Island",0,"Natur ist alles, was nicht vom Menschen geschaffen wurde (lat. „nasci“ = geboren werden, entstehen)."],
+  ["Luft, Wasser, Pflanzen und Tiere, die uns umgeben",5,"Umwelt meint die außermenschliche bzw. nichtmenschliche Natur."],
+  ["Ein riesiges Moorgebiet in Sibirien, das noch nie ein Mensch betreten hat",3,"Wildnis ist ein ausgedehntes, ursprüngliches Gebiet, das von natürlichen Prozessen beherrscht wird und keinen menschlichen Eingriffen unterliegt."],
+  ["Die Weinberge an der Mosel",4,"Landschaft ist gestaltetes Land. Hier hat der Mensch es gestaltet (Kulturlandschaft)."],
+  ["Ein Faustkeil aus der Steinzeit im Museum",1,"Auch ein uralter Faustkeil ist ein Artefakt: ein einzelner, vom Menschen hergestellter Gegenstand."],
+  ["Die Weihnachtsbräuche einer Familie",2,"Kultur ist die Gesamtheit der geistigen und künstlerischen Errungenschaften einer Gesellschaft, z. B. Bräuche, Kunst, Glaubens- und Moralvorstellungen."]
+ ]}]},
+{id:"menschenbilder",short:"Menschenbilder",title:"Menschenbilder",ab:AB.mb,
+ intro:"Welches Menschenbild steckt hinter der Aussage?",
+ blocks:[{type:"choice",opts:MB,items:[
+  ["Schon der Faustkeil zeigt: Der Mensch erfindet Werkzeuge und verändert damit die Welt.",3,"Homo faber: Der Mensch ist der „schaffende Mensch“, der mit Werkzeugen und Technik seine Mängel ausgleicht."],
+  ["Nur der Mensch kann ein schlechtes Gewissen haben, weil er weiß, dass er etwas Falsches getan hat.",1,"Träger von Moral: Der Mensch ist das einzige moralische Subjekt. Er kann zwischen Gut und Böse unterscheiden und muss sein Handeln verantworten."],
+  ["Elefanten trauern um ihre Toten, Krähen benutzen Werkzeuge. Der Unterschied zum Menschen ist nur ein gradueller.",0,"Tier unter Tieren: Viele Fähigkeiten, die wir für „typisch menschlich“ halten, finden sich in Ansätzen auch bei Tieren."],
+  ["Gott hat den Menschen nach seinem Bild geschaffen und ihm eine Sonderstellung unter allen Geschöpfen gegeben.",5,"Krone der Schöpfung: Der Mensch ist Ebenbild Gottes und hat eine besondere Stellung in der Schöpfung."],
+  ["Für die einen ist der Wald ein heiliger Ort, für andere eine Bedrohung. Es kommt darauf an, wie wir ihn deuten.",2,"Homo symbolicus: Natur wird nie „pur“ wahrgenommen, sondern über Sprache, Mythos und Wissenschaft gedeutet."],
+  ["Bevor ich etwas kaufe, vergleiche ich genau Preis und Nutzen.",4,"Homo oeconomicus: Der Mensch handelt rational und wägt Kosten und Nutzen ab, um seinen Vorteil zu maximieren."],
+  ["Mensch und Schimpanse haben gemeinsame Vorfahren. Der Mensch ist durch die Evolution entstanden wie alle anderen Lebewesen.",0,"Tier unter Tieren: Der Mensch ist Teil der Natur und der Evolution. Zwischen Mensch und Tier gibt es nur graduelle Unterschiede."],
+  ["Wir müssen die Folgen unseres Handelns auch für künftige Generationen bedenken.",1,"Träger von Moral: Weil der Mensch Verantwortung tragen kann, muss er die Folgen seines Handelns abwägen (Verantwortungsethik)."],
+  ["Durch Sprache, Religion und Kunst gibt der Mensch der Welt eine Bedeutung.",2,"Homo symbolicus: Der Mensch lebt in einer Welt aus Zeichen und Symbolen (Sprache, Mythos, Kunst, Wissenschaft)."]
+ ]}]},
+{id:"gehlen",short:"Gehlen",title:"Der Mensch als Mängelwesen",ab:AB.geh+" und Dossier „Into the Wild“",
+ intro:"Arnold Gehlen beschreibt den Menschen im Vergleich zum Tier vor allem durch seine Mängel. Teste, ob du seine Theorie anwenden kannst.",
+ blocks:[
+  {type:"choice",h:"Welcher Mangel ist gemeint?",opts:MA,items:[
+   ["Zugvögel finden ihren Weg von selbst. Der Mensch braucht dafür Karte und Kompass.",3,"Unentwickelt / primitiv: Dem Menschen fehlen die starken Instinkte, die Tiere z. B. bei der Orientierung leiten."],
+   ["Der Mensch hat keine Krallen, kein Raubtiergebiss und kann einem Bären nicht davonlaufen.",2,"Organisch mittellos: Ihm fehlen natürliche Waffen und die Eignung zur Flucht."],
+   ["Ohne Kleidung oder Unterschlupf würde ein Mensch in einer Winternacht erfrieren.",0,"Unangepasst: Tiere haben Fell, Federn oder eine Fettschicht gegen die Witterung, der Mensch nicht."],
+   ["Ein Hund riecht viel besser und ein Adler sieht viel schärfer als der Mensch.",1,"Unspezialisiert: Der Mensch hat keine besonders guten Sinne."]
+  ]},
+  {type:"cloze",id:"gl",h:"Lückentext: Gehlens Theorie",
+   pool:["Mängelwesen","weltoffen","zweite Natur","Kultur","Institutionen","Instinkte","spezialisiert","erste Natur","Wildnis"],
+   parts:["Gehlen nennt den Menschen ein ",0,". Weil er auf keinen bestimmten Lebensraum festgelegt ist, ist er ",1,". Um zu überleben, arbeitet er die Natur nach seinen Bedürfnissen um und „entgiftet“ sie. So schafft er sich eine Ersatzwelt, die ",2,", also die ",3,". Dazu gehören Hilfsmittel wie Waffen, Feuer und Schutz vor der Witterung, aber auch ",4," wie Familie und Staat. Sie entlasten den Menschen davon, ständig selbst entscheiden zu müssen."],
+   ans:["Mängelwesen","weltoffen","zweite Natur","Kultur","Institutionen"],swap:[2,3]},
+  {type:"mc",id:"hm",h:"Was meint Gehlen mit „Hypermoral“?",
+   q:"Gehlen nennt die Forderung, der Mensch solle seine Eingriffe in die Natur so weit wie möglich verringern, eine „Hypermoral“. Was meint er damit?",
+   opts:["Eine besonders vorbildliche Moral, die alle Menschen befolgen sollten.","Die Pflicht, die Natur nur dann zu schützen, wenn es sich wirtschaftlich lohnt.","Eine übertriebene Moral: Der Mensch muss die Natur umgestalten, um zu überleben. Die Forderung kann nur in „intellektuellen Sondermilieus“ von Hochkulturen entstehen.","Eine Moral, die nur für Tiere gilt, nicht für Menschen."],
+   a:2,ex:"Für Gehlen ist der Mensch nur lebensfähig, wenn er sich eine zweite Natur schafft. Ihm vorzuschreiben, möglichst nicht in die Natur einzugreifen, hält er deshalb für übertrieben („hyper“)."},
+  {type:"open",id:"iss",h:"Übertragung: Leben auf der ISS",
+   q:"Eine Astronautin lebt ein halbes Jahr auf der Internationalen Raumstation (ISS). Erkläre mit Gehlen: Welche Mängel hätte sie im Weltall, und wie gleicht sie diese aus? Schreibe in Stichpunkten oder ganzen Sätzen.",
+   model:["Im Weltall wäre der Mensch ohne Hilfsmittel sofort verloren: Er ist <b>unangepasst</b> (keine Luft, extreme Kälte und Hitze, Strahlung).","Raumanzug und Station ersetzen die fehlende Anpassung: Sie liefern Sauerstoff, Wärme und Schutz vor Strahlung.","Statt <b>Instinkten</b> helfen ihr Wissen, Training, Bordcomputer und Navigationstechnik.","Die ISS ist eine extreme Form der <b>zweiten Natur</b>: eine künstliche Ersatzwelt, in der sie überleben kann.","Ohne <b>Kooperation</b> (internationale Crew, Bodenstation, feste Abläufe als <b>Institutionen</b>) wäre das Leben dort unmöglich.","Das zeigt auch die <b>Weltoffenheit</b>: Der Mensch kann sogar dort leben, wo es keinen natürlichen Lebensraum für ihn gibt."],
+   checks:["Ich habe mindestens zwei Mängel genannt.","Ich habe jeweils erklärt, wie sie ausgeglichen werden.","Ich habe den Begriff „zweite Natur“ richtig verwendet."]},
+  {type:"choice",h:"Und Chris in „Into the Wild“?",opts:["passt zu Gehlen","passt nicht zu Gehlen"],items:[
+   ["Chris überlebt in Alaska allein und ohne Hilfsmittel, nur mit seinen Instinkten.",1,"Stimmt nicht: Chris braucht Gewehr, Bücher und Notizen. Ohne Hilfsmittel und Kooperation scheitert er (z. B. beim Räuchern des Elchs)."],
+   ["Chris nutzt den „Magic Bus“ als Unterschlupf vor Kälte und Regen.",0,"Der Bus ist ein Stück zweiter Natur: Er gleicht aus, dass der Mensch unangepasst ist."]
+  ]}
+ ]},
+{id:"wolf",short:"Wolf",title:"Menschenbilder im Konflikt",ab:AB.um,
+ intro:"Lies, was die Personen sagen. Welches Menschenbild steckt dahinter, und welchen Wert hat die Natur für sie?",
+ scen:"In der Gemeinde Wiesbach hat ein Wolf in einer Nacht zwölf Schafe gerissen. Bei einer Infoveranstaltung wird gestritten, ob der Wolf weiter streng geschützt bleiben soll. (erfundenes Beispiel)",
+ blocks:[{type:"pair",items:[
+  ["Schäferin Anna Roth","„Jedes gerissene Schaf kostet mich rund 200 Euro. Der Wolf bringt mir keinen Cent. Für meinen Betrieb ist er nur ein Verlustgeschäft.“",4,[0],"Homo oeconomicus: Sie rechnet mit Kosten und Nutzen. Die Natur zählt nur, soweit sie Gewinn oder Verlust bringt, also instrumenteller Wert."],
+  ["Ingenieur Paul Lenz","„Das lösen wir mit Technik: Elektrozäune, Wärmebildkameras und Drohnen, die Wölfe vertreiben. So machen wir uns unabhängig von dem, was die Natur tut.“",3,[0],"Homo faber: Natur ist ein Problem, das die Technik ausgleichen und überwinden soll, also instrumenteller Wert."],
+  ["Biologin Dr. Lea Brandt","„Der Wolf lebte hier lange vor uns. Wir Menschen sind nur eine Art unter vielen und haben kein Recht, ihn wieder auszurotten.“",0,[1],"Tier unter Tieren: Der Mensch hat keine Sonderstellung, die Natur ist Mitwelt, also Eigenwert."],
+  ["Pfarrer Jonas Kern","„Auch der Wolf ist ein Geschöpf Gottes. Gott hat uns seine Schöpfung anvertraut, damit wir sie bewahren.“",5,[1],"Krone der Schöpfung, hier mit Bewahrungsauftrag: Der Mensch ist Statthalter, die Natur hat als Geschöpf Gottes einen Eigenwert. (Beim Herrschaftsauftrag wäre es eher instrumentell.)"],
+  ["Schülerin Mia","„Wir müssen genau abwägen, welche Folgen unser Handeln hat: für die Schäfer, für die Tiere und für die Menschen nach uns.“",1,[0,1],"Träger von Moral: Der Mensch muss die Folgen seines Handelns verantworten. Beim Wert der Natur ist dieses Menschenbild nicht eindeutig: Nach Kant hat nur der Mensch Würde (eher instrumentell), die Verantwortung für Tiere und künftige Generationen spricht eher für Eigenwert. Beide Antworten zählen, wenn du sie begründen kannst."]
+ ]}]},
+{id:"stellung",short:"Stellungnahme",title:"Stellung nehmen",ab:AB.um+" und "+AB.geh,
+ intro:"Eine gute Stellungnahme hat einen klaren Aufbau. Bring die Bausteine in die richtige Reihenfolge, indem du sie nacheinander antippst.",
+ blocks:[
+  {type:"order",id:"ord",h:"Frage: Soll der Wolf in Deutschland weiter streng geschützt werden?",
+   blocks:[
+    ["These","Ich bin der Meinung, dass der Wolf weiter geschützt werden sollte, die Schäfer aber mehr Unterstützung brauchen."],
+    ["Argument 1 mit Begründung","Zum einen hat der Wolf einen Eigenwert: Er ist ein Lebewesen, das ebenso ein Recht auf seinen Lebensraum hat wie wir. Er lebte hier, lange bevor der Mensch Dörfer baute."],
+    ["Argument 2 mit Beispiel","Zum anderen ist der Wolf wichtig für das Ökosystem. Er jagt zum Beispiel vor allem kranke und schwache Rehe und hält so den Bestand gesund."],
+    ["Gegenargument und Entkräftung","Zwar entstehen den Schäfern hohe Verluste. Diese lassen sich aber durch Herdenschutzzäune, Hütehunde und Entschädigungen deutlich verringern."],
+    ["Fazit","Insgesamt überwiegen für mich die Gründe für den Schutz, wenn der Staat die Schäfer dabei nicht allein lässt."]
+   ]},
+  {type:"check",id:"own",h:"Jetzt du: Checkliste für deine eigene Stellungnahme",
+   q:"Übe an der Frage: „Sollten Zoos abgeschafft werden?“ Schreibe deine Stellungnahme hier oder auf Papier und hake danach ab, was du geschafft hast.",
+   checks:["Meine These ist in einem Satz klar formuliert.","Ich habe drei Argumente, jeweils mit Begründung oder Beispiel.","Ich habe ein Gegenargument genannt und entkräftet oder abgewogen.","Ich habe Fachbegriffe verwendet (z. B. Eigenwert, instrumenteller Wert, Menschenbild).","Ich habe überlegt, was Gehlen dazu sagen würde, und seine Sicht beurteilt.","Mein Fazit passt zu meiner These."],
+   model:[
+    ["These","Ich bin der Meinung, dass Zoos nicht abgeschafft werden sollten. Sie müssen aber vor allem dem Artenschutz und dem Wohl der Tiere dienen."],
+    ["Argument 1","Erstens tragen Zoos zum Artenschutz bei. In Zuchtprogrammen werden bedrohte Arten erhalten und manchmal wieder ausgewildert, zum Beispiel das Przewalski-Pferd in der Mongolei."],
+    ["Argument 2","Zweitens ermöglichen Zoos Naturerfahrung. Wer Tiere selbst erlebt, fühlt sich eher für sie verantwortlich, gerade Kinder aus der Stadt."],
+    ["Argument 3","Drittens forschen Zoos zu Krankheiten und Verhalten von Wildtieren. Dieses Wissen hilft auch beim Schutz in der freien Natur."],
+    ["Gegenargument und Entkräftung","Zwar haben Tiere einen Eigenwert und leiden in zu engen Gehegen. Dienen sie nur der Unterhaltung, haben sie bloß instrumentellen Wert. Deshalb sollten Zoos auf Arten wie Eisbären verzichten, die riesige Gebiete brauchen."],
+    ["Bezug zu Gehlen","Gehlen würde sagen: Ein Zoo ist ein Stück zweite Natur, und die Forderung, gar nicht mehr in die Natur einzugreifen, wäre Hypermoral. Dem stimme ich nur teilweise zu: Eingriffe sind unvermeidlich, aber wir müssen ihre Folgen für die Tiere verantworten."],
+    ["Fazit","Insgesamt überwiegen für mich die Gründe für Zoos, wenn Artenschutz und Tierwohl Vorrang vor Unterhaltung haben."]
+   ]}
+ ]}
+];
+
+// ---------- Zustand ----------
+const KEY="nm-wdh-ethik10-v2";
+let st={ok:{},pick:{},txt:{},chk:{}};
+try{const r=localStorage.getItem(KEY);if(r)st=Object.assign(st,JSON.parse(r));}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+
+// zählbare Aufgaben je Station
+const tasks=s=>{const ids=[];s.blocks.forEach((b,bi)=>{
+  if(b.type==="choice"||b.type==="pair")b.items.forEach((_,ii)=>ids.push(`${s.id}-${bi}-${ii}`));
+  else if(b.type!=="check")ids.push(`${s.id}-${b.id}`);});return ids;};
+const done=s=>tasks(s).filter(i=>st.ok[i]).length;
+
+// ---------- Rendering ----------
+const fb=(ok,txt)=>ok?`<p class="fb ok"><b>Richtig.</b> <span class="exp">${txt}</span></p>`:`<p class="fb no"><b>Noch nicht.</b> Versuch es noch einmal.</p>`;
+function optBtns(id,opts,correct,picked,lock){
+  const solved=lock===undefined?st.ok[id]:lock;
+  return `<div class="opts">${opts.map((o,k)=>{
+    const was=(picked||[]).includes(k);const c=correct.includes(k);
+    const cls=was?(c?"ok":"no"):"";
+    return `<button data-id="${id}" data-k="${k}" class="${cls}" ${solved?"disabled":""}>${o}</button>`;}).join("")}</div>`;
+}
+function render(){
+  const app=document.getElementById("app");
+  app.innerHTML=S.map((s,si)=>`<section class="st" id="${s.id}">
+   <div class="sthead"><h2><span>${si+1}</span>${s.title}</h2><span class="cnt" id="c-${s.id}"></span></div>
+   <p class="intro">${s.intro}</p>
+   ${s.scen?`<p class="scen">${s.scen}</p>`:""}
+   ${s.blocks.map((b,bi)=>block(s,b,bi)).join("")}
+   <p class="ab">Zum Nachlesen: ${s.ab}</p>
+  </section>`).join("")+`<section class="sum" id="stand"><h2>Dein Stand</h2><div id="bars"></div>
+   <button class="reset" id="reset">Alles zurücksetzen</button><p class="note">Deine Antworten werden nur in diesem Browser gespeichert.</p></section>`;
+  bind();update();
+}
+function block(s,b,bi){
+  const head=b.h?`<h3>${b.h}</h3>`:"";
+  if(b.type==="choice")return head+`<div class="grid">${b.items.map((it,ii)=>{const id=`${s.id}-${bi}-${ii}`;const p=st.pick[id]||[];
+    return `<div class="card ${st.ok[id]?"done":""}" id="k-${id}"><p class="q">${it[0]}</p>${optBtns(id,b.opts,[it[1]],p)}<div class="fbw">${p.length?fb(!!st.ok[id],it[2]):""}</div></div>`;}).join("")}</div>`;
+  if(b.type==="pair")return head+`<div class="grid">${b.items.map((it,ii)=>{const id=`${s.id}-${bi}-${ii}`;const pa=st.pick[id+"a"]||[],pb=st.pick[id+"b"]||[];
+    const oa=pa.includes(it[2]),ob=pb.some(k=>it[3].includes(k));
+    return `<div class="card ${st.ok[id]?"done":""}" id="k-${id}"><p class="who">${it[0]}</p><p class="quote">${it[1]}</p>
+     <p class="lbl">Menschenbild</p>${optBtns(id+"a",MB,[it[2]],pa,oa)}
+     <p class="lbl">Wert der Natur</p>${optBtns(id+"b",["instrumenteller Wert","Eigenwert"],it[3],pb,ob)}
+     <div class="fbw">${st.ok[id]?fb(true,it[4]):((pa.length&&!oa)||(pb.length&&!ob)?fb(false):"")}</div></div>`;}).join("")}</div>`;
+  const id=`${s.id}-${b.id}`;
+  if(b.type==="cloze"){let n=0;const html=b.parts.map(p=>typeof p==="number"?`<select id="sel-${id}-${p}" aria-label="Lücke ${p+1}" class="${st.pick[id+"-chk"]&&st.pick[id+"-"+p]!==undefined?(clozeOk(b,id)[p]?"ok":"no"):""}"><option value="">…</option>${b.pool.map(o=>`<option ${st.pick[id+"-"+p]===o?"selected":""}>${o}</option>`).join("")}</select>`:p).join("");
+    return head+`<div class="card ${st.ok[id]?"done":""}" id="k-${id}"><p class="cloze">${html}</p><div class="row"><button class="main" data-cloze="${id}">Prüfen</button></div><div class="fbw" id="fb-${id}">${st.ok[id]?fb(true,"Alle Lücken sind richtig."):(st.pick[id+"-chk"]?`<p class="fb no"><b>Noch nicht.</b> Die rot markierten Lücken stimmen noch nicht.</p>`:"")}</div></div>`;}
+  if(b.type==="mc"){const p=st.pick[id]||[];
+    return head+`<div class="card ${st.ok[id]?"done":""}" id="k-${id}"><p class="q">${b.q}</p>${optBtns(id,b.opts,[b.a],p).replace('class="opts"','class="mc"')}<div class="fbw">${p.length?fb(!!st.ok[id],b.ex):""}</div></div>`;}
+  if(b.type==="open")return head+`<div class="card ${st.ok[id]?"done":""}" id="k-${id}"><p class="q">${b.q}</p>
+     <textarea id="t-${id}" aria-label="Deine Antwort"></textarea>
+     <details ${st.ok[id]?"open":""}><summary>Musterlösung und Selbstcheck</summary><ul>${b.model.map(m=>`<li>${m}</li>`).join("")}</ul>
+      <div class="checks">${b.checks.map((c,k)=>`<label><input type="checkbox" data-chk="${id}-${k}" ${st.chk[id+"-"+k]?"checked":""}><span>${c}</span></label>`).join("")}</div>
+      <div class="row"><button class="main" data-open="${id}" ${st.ok[id]?"disabled":""}>${st.ok[id]?"Verglichen":"Ich habe meine Antwort verglichen"}</button></div></details></div>`;
+  if(b.type==="order"){const seq=st.pick[id]||[];const solved=st.ok[id];
+    const order=shuffled(b.blocks.length,id);
+    return head+`<div class="card ${solved?"done":""}" id="k-${id}"><div class="blocks">${order.map(k=>{const pos=seq.indexOf(k);
+      return `<button data-ord="${id}" data-k="${k}" class="${pos>=0?"picked":""}" ${solved||pos>=0?"disabled":""}><span class="num">${pos>=0?pos+1:""}</span><span>${solved?`<span class="role">${b.blocks[k][0]}</span>`:""}${b.blocks[k][1]}</span></button>`;}).join("")}</div>
+      <div class="row"><button data-ordreset="${id}">Neu ordnen</button></div><div class="fbw" id="fb-${id}">${solved?fb(true,"Das ist der klassische Aufbau: These, Argumente mit Begründung oder Beispiel, Gegenargument mit Entkräftung, Fazit."):(seq.length===b.blocks.length?fb(false):"")}</div></div>`;}
+  if(b.type==="check")return head+`<div class="card" id="k-${id}"><p class="q">${b.q}</p><textarea id="t-${id}" aria-label="Deine Stellungnahme"></textarea>
+     <div class="checks">${b.checks.map((c,k)=>`<label><input type="checkbox" data-chk="${id}-${k}" ${st.chk[id+"-"+k]?"checked":""}><span>${c}</span></label>`).join("")}</div>
+     ${b.model?`<details><summary>Beispiel-Stellungnahme (erst öffnen, wenn du fertig bist)</summary>
+      <p class="note">Das ist nur ein Beispiel. Du kannst genauso gut die Gegenposition vertreten. Entscheidend ist der Aufbau.</p>
+      <div class="model">${b.model.map(m=>`<p><span class="role">${m[0]}</span>${m[1]}</p>`).join("")}</div></details>`:""}</div>`;
+  return "";
+}
+function clozeOk(b,id){const v=b.ans.map((_,i)=>st.pick[id+"-"+i]);const r=v.map((x,i)=>x===b.ans[i]);
+  if(b.swap){const[a,c]=b.swap;if(v[a]===b.ans[c]&&v[c]===b.ans[a]){r[a]=true;r[c]=true;}}return r;}
+function shuffled(n,seed){let s=[...seed].reduce((a,c)=>a*31+c.charCodeAt(0),7)%2147483647||1;const a=[...Array(n).keys()];
+  for(let i=n-1;i>0;i--){s=s*16807%2147483647;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]];}
+  if(a.every((v,i)=>v===i))a.push(a.shift());return a;}
+
+// ---------- Interaktion ----------
+function findItem(id){const[sid,bi,ii]=id.replace(/[ab]$/,"").split("-");const s=S.find(x=>x.id===sid);const b=s.blocks[+bi];return{s,b,it:b.items?b.items[+ii]:null};}
+function bind(){
+  const app=document.getElementById("app");
+  app.onclick=e=>{
+    const t=e.target.closest("button");if(!t||t.disabled)return;
+    if(t.dataset.id){const id=t.dataset.id,k=+t.dataset.k;
+      (st.pick[id]=st.pick[id]||[]).includes(k)||st.pick[id].push(k);
+      const sid0=id.split("-")[0];const mc=S.find(x=>x.id===sid0).blocks.find(x=>x.type==="mc"&&`${sid0}-${x.id}`===id);
+      if(mc){if(k===mc.a)st.ok[id]=true;return refresh(id);}
+      const base=id.replace(/[ab]$/,"");const{b,it}=findItem(id);
+      if(b.type==="choice"){if(k===it[1])st.ok[id]=true;}
+      else if(b.type==="pair"){const pa=st.pick[base+"a"]||[],pb=st.pick[base+"b"]||[];if(pa.includes(it[2])&&pb.some(x=>it[3].includes(x)))st.ok[base]=true;}
+      return refresh(base);}
+    if(t.dataset.cloze){const id=t.dataset.cloze;const sid=id.split("-")[0];const b=S.find(x=>x.id===sid).blocks.find(x=>`${sid}-${x.id}`===id);let all=true;
+      b.ans.forEach((a,i)=>{st.pick[id+"-"+i]=document.getElementById(`sel-${id}-${i}`).value;});
+      clozeOk(b,id).forEach((ok,i)=>{document.getElementById(`sel-${id}-${i}`).className=ok?"ok":"no";if(!ok)all=false;});
+      st.pick[id+"-chk"]=true;if(all)st.ok[id]=true;save();
+      document.getElementById("fb-"+id).innerHTML=all?fb(true,"Alle Lücken sind richtig."):`<p class="fb no"><b>Noch nicht.</b> Die rot markierten Lücken stimmen noch nicht.</p>`;
+      if(all)document.getElementById("k-"+id).classList.add("done");return update();}
+    if(t.dataset.open){st.ok[t.dataset.open]=true;return refresh(t.dataset.open);}
+    if(t.dataset.ord){const id=t.dataset.ord,k=+t.dataset.k;const seq=(st.pick[id]=st.pick[id]||[]);seq.push(k);
+      const sid=id.split("-")[0];const b=S.find(x=>x.id===sid).blocks.find(x=>`${sid}-${x.id}`===id);
+      if(seq.length===b.blocks.length&&seq.every((v,i)=>v===i))st.ok[id]=true;return refresh(id);}
+    if(t.dataset.ordreset){st.pick[t.dataset.ordreset]=[];return refresh(t.dataset.ordreset);}
+    if(t.id==="reset"){if(t.dataset.arm){st={ok:{},pick:{},txt:{},chk:{}};save();render();window.scrollTo(0,0);}
+      else{t.dataset.arm="1";t.textContent="Wirklich alles löschen? Nochmal tippen";t.classList.add("no");}}
+  };
+  app.onchange=e=>{const c=e.target.dataset.chk;if(c){st.chk[c]=e.target.checked;save();}};
+  app.oninput=e=>{if(e.target.id.startsWith("t-")){st.txt[e.target.id]=e.target.value;save();}};
+  app.querySelectorAll("textarea").forEach(t=>{t.value=st.txt[t.id]||"";});
+}
+function refresh(id){save();const y=window.scrollY;render();window.scrollTo(0,y);const el=document.getElementById("k-"+id);if(el&&!el.contains(document.activeElement)){const b=el.querySelector("button:not(:disabled)");b&&b.focus({preventScroll:true});}}
+
+// ---------- Fortschritt ----------
+function update(){
+  let a=0,t=0;
+  const rows=S.map(s=>{const d=done(s),n=tasks(s).length;a+=d;t+=n;
+    const el=document.getElementById("c-"+s.id);if(el)el.textContent=`${d} von ${n} gelöst`;
+    const p=Math.round(d/n*100);
+    return `<div class="bar"><span>${s.title}</span><span class="track"><i style="width:${p}%"></i></span><span class="pct">${p} %</span></div>${p<100&&d>0?`<p class="tip">Wiederhole: ${s.ab}</p>`:""}`;}).join("");
+  document.getElementById("bars").innerHTML=rows;
+  document.getElementById("gpct").textContent=Math.round(a/t*100)+" %";
+  drawTrail();
+}
+
+// ---------- Lernpfad ----------
+const svg=document.getElementById("trail");
+function drawTrail(){
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const hill=(y0,amp,ph,col)=>{let d=`M0 ${H}`;for(let x=0;x<=W;x+=W/40)d+=` L${x.toFixed(1)} ${(y0-amp*Math.sin(x/W*Math.PI*2+ph)-amp*.4*Math.sin(x/W*Math.PI*5+ph*2)).toFixed(1)}`;return `<path d="${d} L${W} ${H}Z" fill="${col}"/>`;};
+  const n=S.length,mx=W<520?28:70;
+  const pts=S.map((s,i)=>[mx+(W-2*mx)*i/(n-1),H*.62+(i%2?-1:1)*H*.1]);
+  let path=`M${-10} ${H*.78}`;pts.forEach((p,i)=>{const prev=i?pts[i-1]:[-10,H*.78];const cx=(prev[0]+p[0])/2;path+=` C${cx} ${prev[1]} ${cx} ${p[1]} ${p[0]} ${p[1]}`;});path+=` C${W-20} ${pts[n-1][1]} ${W-10} ${H*.5} ${W+10} ${H*.5}`;
+  let trees="";for(let i=0;i<Math.round(W/38);i++){const x=rnd()*W,h=18+rnd()*26,y=H*.5+rnd()*H*.12;
+    if(pts.some(p=>Math.abs(p[0]-x)<30))continue;
+    trees+=`<path d="M${x} ${y-h}L${x+h*.38} ${y}H${x-h*.38}Z" fill="#2a1042" opacity=".9"/><path d="M${x} ${y-h}L${x+h*.38} ${y}H${x}Z" fill="#1d0a30" opacity=".6"/>`;}
+  const marks=pts.map((p,i)=>{const s=S[i],d=done(s),N=tasks(s).length,full=d===N,part=d>0;const r=W<520?15:19;
+    const frac=d/N,circ=2*Math.PI*(r+5);
+    return `<a href="#${s.id}" aria-label="Station ${i+1}: ${s.title}, ${d} von ${N} gelöst">
+     <ellipse cx="${p[0]}" cy="${p[1]+r+3}" rx="${r}" ry="4" fill="#12051f" opacity=".45"/>
+     <circle cx="${p[0]}" cy="${p[1]}" r="${r+5}" fill="none" stroke="#ffffff33" stroke-width="4"/>
+     <circle cx="${p[0]}" cy="${p[1]}" r="${r+5}" fill="none" stroke="#f4c542" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(circ*frac).toFixed(1)} ${circ.toFixed(1)}" transform="rotate(-90 ${p[0]} ${p[1]})"/>
+     <circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${full?"#f4c542":"#fff"}"/>
+     <text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="700" font-size="${W<520?14:16}" fill="#3d1b5e">${i+1}</text>
+     ${W>=520?`<text x="${p[0]}" y="${p[1]+r+24}" text-anchor="middle" font-family="Lexend,sans-serif" font-size="14" fill="#fff" style="paint-order:stroke;stroke:#2a1042;stroke-width:4px">${s.short}</text>`:""}</a>`;}).join("");
+  svg.innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d1b5e"/><stop offset="1" stop-color="#5b2a86"/></linearGradient></defs>
+   <rect width="${W}" height="${H}" fill="url(#sky)"/><circle cx="${W*.9}" cy="${H*.15}" r="${Math.min(30,H*.13)}" fill="#f4c542" opacity=".85"/>
+   ${hill(H*.42,H*.08,.6,"#7a4fa8")}${trees}${hill(H*.72,H*.06,2.1,"#4a2272")}${hill(H*.86,H*.04,4,"#3a1860")}
+   <path d="${path}" fill="none" stroke="#e9dcf7" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>${marks}`;
+}
+const ro=new ResizeObserver(drawTrail);ro.observe(svg);
+render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verben + Infinitiv – Übung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: freundlich, klar, schulisch – eine Übung, die man gern zu Ende macht
+   IDEA: das farbige Lernblatt, das zum Leben erwacht: à blau, de orange, ∅ grün, laisser/faire lila
+   PICTURE: die Übung selbst – Sortierspalten, Lückentext, Einsetzsätze
+   COLOUR and TYPE: weißer Grund, tiefe Tinte, die vier Lernblatt-Farben als Signal; Lexend
+   LAYOUT: Kopf mit Punktestand, Reiter für 3 Aufgaben, eine ruhige Spalte bis 860px */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#121417);--ink:light-dark(#1a1c20,#eceef2);--mut:light-dark(#5d6470,#a3a9b4);
+ --line:light-dark(#dfe2e8,#2c3038);--card:light-dark(#f7f8fa,#1b1e23);
+ --a:light-dark(#1F5FAD,#6ea4ec);--al:light-dark(#e3edf9,#1a2a40);
+ --de:light-dark(#C0501A,#f08a55);--dl:light-dark(#fdebdd,#3a2418);
+ --o:light-dark(#2E7D32,#6cc070);--ol:light-dark(#e3f2e3,#1b2e1c);
+ --p:light-dark(#7A4FA0,#b896dc);--pl:light-dark(#f1eaf7,#2a2035);
+ --ok:light-dark(#2E7D32,#6cc070);--bad:light-dark(#c62828,#ff7b7b);--badl:light-dark(#fde7e7,#3d1c1c);
+ --show:light-dark(#8a8f98,#7d838d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+.stripe{height:8px;background:linear-gradient(90deg,var(--a) 0 33.3%,var(--de) 33.3% 66.6%,var(--o) 66.6%)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:28px 0 8px}
+.kick{font-size:13px;color:var(--mut);font-weight:500;margin:0}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.08;margin:4px 0 10px;text-wrap:balance;font-weight:700}
+.intro{margin:0 0 16px;color:var(--mut);max-width:64ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.lg{font-size:14px;font-weight:600;padding:4px 12px;border-radius:999px}
+.lg.a{background:var(--al);color:var(--a)}.lg.de{background:var(--dl);color:var(--de)}.lg.o{background:var(--ol);color:var(--o)}.lg.p{background:var(--pl);color:var(--p)}
+.score{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.big{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.big small{font-size:16px;color:var(--mut);font-weight:500}
+.meter{flex:1 1 200px;height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.stat{font-size:14px;color:var(--mut);white-space:nowrap}
+.stat b{color:var(--ink)}
+nav{display:flex;gap:6px;margin:22px 0 0;border-bottom:2px solid var(--line);overflow-x:auto}
+nav a{flex:none;text-decoration:none;color:var(--mut);font-weight:600;padding:10px 14px;min-height:44px;border-bottom:3px solid transparent;margin-bottom:-2px;display:flex;gap:8px;align-items:center}
+nav a[aria-current=true]{color:var(--ink);border-color:var(--ink)}
+nav a span{font-size:12px;font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:1px 8px;font-variant-numeric:tabular-nums}
+nav a span.done{background:var(--ol);color:var(--o);border-color:transparent}
+section{padding:22px 0 40px}
+section[hidden]{display:none}
+h2{font-size:24px;margin:0 0 4px;line-height:1.2}
+.task{color:var(--mut);margin:0 0 18px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+button{font:inherit;font-weight:600;cursor:pointer;border-radius:10px;min-height:44px;padding:8px 18px;border:2px solid var(--ink);background:var(--ink);color:var(--bg)}
+button.sec{background:transparent;color:var(--ink);border-color:var(--line)}
+button:focus-visible,select:focus-visible,input:focus-visible,.chip:focus-visible,.zone:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.msg{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--card);border-left:4px solid var(--mut);display:none}
+.msg.on{display:block}.msg.good{border-color:var(--ok)}.msg.warn{border-color:var(--de)}
+.hint{margin-top:14px;padding:12px 14px;border-radius:10px;background:light-dark(#fff8e1,#2e2814);border-left:4px solid #e0a800;display:none}
+.hint.on{display:block}
+.hint .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.hint button{min-height:38px;padding:4px 14px;font-size:14px}
+/* Ü1 */
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:64px;padding:12px;border:2px dashed var(--line);border-radius:14px}
+.pool:empty::after{content:"Alle Verben sind einsortiert – jetzt prüfen!";color:var(--mut);font-size:14px;align-self:center}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.zone{border-radius:14px;padding:0 0 10px;min-height:220px;display:flex;flex-direction:column;cursor:pointer;border:2px solid transparent}
+.zone.a{background:var(--al)}.zone.de{background:var(--dl)}.zone.o{background:var(--ol)}
+.zone.target{border-color:var(--ink);border-style:dashed}
+.zone h3{margin:0 0 8px;color:#fff;font-size:16px;text-align:center;padding:8px;border-radius:12px 12px 0 0}
+.zone.a h3{background:var(--a)}.zone.de h3{background:var(--de)}.zone.o h3{background:var(--o)}
+.zone .in{display:flex;flex-wrap:wrap;gap:6px;padding:0 8px;align-content:flex-start;flex:1}
+.chip{font:inherit;font-size:15px;font-weight:500;min-height:40px;padding:6px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:grab;user-select:none}
+.chip.sel{border-color:var(--ink);box-shadow:0 0 0 3px var(--line)}
+.chip.ok{border-color:var(--ok);color:var(--ok);cursor:default}
+.chip.bad{border-color:var(--bad);background:var(--badl);color:var(--bad)}
+.chip.shown{border-style:dashed;border-color:var(--show);color:var(--show);cursor:default}
+.chip.ok::after{content:" ✓"}.chip.bad::after{content:" ✗"}
+/* Ü2 */
+.story p{margin:0 0 16px;line-height:2.3;max-width:70ch}
+.gap{white-space:nowrap}
+.gap sup{font-size:11px;color:var(--mut);font-weight:600;margin-right:2px}
+select{font:inherit;font-size:16px;font-weight:600;min-height:36px;padding:2px 6px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);vertical-align:middle}
+select.ok,input.ok{border-color:var(--ok);color:var(--ok);background:var(--ol)}
+select.bad,input.bad{border-color:var(--bad);color:var(--bad);background:var(--badl)}
+select.shown,input.shown{border-style:dashed;border-color:var(--show);color:var(--show)}
+.q{font:inherit;font-size:12px;font-weight:700;min-height:28px;width:28px;padding:0;border-radius:50%;border:2px solid #e0a800;background:light-dark(#fff8e1,#2e2814);color:light-dark(#8a6400,#f0c040);vertical-align:middle;margin-left:3px}
+/* Ü3 */
+.items{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.items li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.items .s{line-height:2.4}
+.items .lbl{font-weight:700;color:var(--p);margin-right:6px}
+input[type=text]{font:inherit;font-size:16px;font-weight:600;width:9.5em;min-height:38px;padding:2px 8px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.tense{font-size:13px;color:var(--mut);margin-left:6px;white-space:nowrap}
+.ih{font-size:14px;margin-top:6px;padding:8px 10px;border-radius:8px;background:light-dark(#fff8e1,#2e2814);display:none}
+.ih.on{display:block}
+.box{margin-top:18px;padding:14px 16px;border-radius:12px;background:var(--pl);font-size:15px}
+.box b{color:var(--p)}
+footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:14px;color:var(--mut)}
+footer a{color:var(--a)}
+.done-banner{display:none;margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--ol);color:var(--ink);font-weight:500}
+.done-banner.on{display:block}
+@media(max-width:600px){.cols{grid-template-columns:1fr}.zone{min-height:110px}.big{font-size:24px}}
+@media(prefers-reduced-motion:no-preference){.bad{animation:sh .35s}@keyframes sh{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<div class="wrap">
+<header>
+ <p class="kick">Französisch 10 · Grammatik</p>
+ <h1>Verben &amp; Ausdrücke mit Infinitivergänzung</h1>
+ <p class="intro">Drei Übungen mit Sofort-Kontrolle. Bearbeite eine Aufgabe, dann tippe auf <b>Prüfen</b>. Wenn du nicht weiterkommst, hilft dir ein <b>Tipp</b> – beim zweiten Mal siehst du die Lösung (die zählt dann aber nicht als Punkt).</p>
+ <div class="legend"><span class="lg a">à + Infinitiv</span><span class="lg de">de / d’ + Infinitiv</span><span class="lg o">∅ ohne Präposition</span><span class="lg p">laisser / faire</span></div>
+ <div class="score" aria-live="polite">
+  <div class="big" id="tot">0 <small>/ 44 Punkte</small></div>
+  <div class="meter"><i id="bar"></i></div>
+  <div class="stat">Tipps: <b id="tips">0</b></div>
+  <div class="stat">Lösungen angezeigt: <b id="shown">0</b></div>
+ </div>
+ <div class="done-banner" id="allDone">🎉 Bravo, alles erledigt! Mach jetzt einen Screenshot von deinem Punktestand oben.</div>
+ <nav id="nav">
+  <a href="#trier" data-t="trier">1 Trie les verbes <span id="n1">0/18</span></a>
+  <a href="#malik" data-t="malik">2 Le stage de Malik <span id="n2">0/20</span></a>
+  <a href="#lassen" data-t="lassen">3 laisser ou faire ? <span id="n3">0/6</span></a>
+ </nav>
+</header>
+
+<section id="s-trier">
+ <h2>Trie les verbes !</h2>
+ <p class="task">Mit welcher Präposition wird der Infinitiv angeschlossen? Tippe ein Verb an und dann die passende Spalte – oder ziehe es mit der Maus hinein.</p>
+ <div class="pool zone-pool" id="pool" data-z="pool"></div>
+ <div class="cols">
+  <div class="zone a" data-z="a" tabindex="0"><h3>… à + Inf.</h3><div class="in"></div></div>
+  <div class="zone de" data-z="de" tabindex="0"><h3>… de + Inf.</h3><div class="in"></div></div>
+  <div class="zone o" data-z="o" tabindex="0"><h3>… ∅ + Inf.</h3><div class="in"></div></div>
+ </div>
+ <div class="btns"><button id="c1">Prüfen</button><button class="sec" id="h1">💡 Tipp</button><button class="sec" id="r1">Neu starten</button></div>
+ <div class="hint" id="hint1"></div>
+ <div class="msg" id="m1"></div>
+</section>
+
+<section id="s-malik" hidden>
+ <h2>Le stage de Malik</h2>
+ <p class="task">Wähle für jede Lücke <b>à</b>, <b>de</b>, <b>d’</b> oder <b>∅</b> (= nichts). Achtung: Vor Vokal wird de zu d’. Nach dem Prüfen erscheint bei falschen Lücken ein <b>?</b> – tippe es an für einen Tipp.</p>
+ <div class="story" id="story"></div>
+ <div class="hint" id="hint2"></div>
+ <div class="btns"><button id="c2">Prüfen</button><button class="sec" id="r2">Neu starten</button></div>
+ <div class="msg" id="m2"></div>
+</section>
+
+<section id="s-lassen" hidden>
+ <h2>laisser ou faire ?</h2>
+ <p class="task">Setze <b>laisser</b> oder <b>faire</b> in der richtigen Form ein. Überlege: Geht es ums <b>Erlauben/Zulassen</b> oder ums <b>Dazu-Bringen/Veranlassen</b>?</p>
+ <ol class="items" id="items3"></ol>
+ <div class="box"><b>laisser + Inf.</b> = jdn. etw. tun lassen (erlauben) – „to let sb do sth“<br><b>faire + Inf.</b> = jdn. etw. tun lassen (dazu bringen) – „to make sb do sth“</div>
+ <div class="btns"><button id="c3">Prüfen</button><button class="sec" id="r3">Neu starten</button></div>
+ <div class="msg" id="m3"></div>
+</section>
+
+<footer>Passend zum Lernblatt und zum Quizlet-Lernset: <a href="https://quizlet.com/_8trqsi">quizlet.com/_8trqsi</a> (Nummern in den Tipps = Nummern im Lernblatt).</footer>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const LBL={a:"à",de:"de",d:"d’",o:"∅"};
+let tips=0, shown=0;
+const pts=[0,0,0];
+
+/* ---------- Ü1 ---------- */
+const V=[["apprendre","a",2,"lernen, etw. zu tun"],["oublier","de",20,"vergessen, etw. zu tun"],["oser","o",51,"sich trauen, etw. zu tun"],["avoir peur","de",27,"Angst haben, etw. zu tun"],["réussir","a",3,"es schaffen, etw. zu tun"],["savoir","o",54,"etw. tun können (wissen, wie es geht)"],["essayer","de",18,"versuchen, etw. zu tun"],["continuer","a",6,"fortfahren, etw. zu tun"],["devoir","o",47,"etw. tun müssen – ein Modalverb"],["être capable","de",36,"fähig sein, etw. zu tun"],["inviter qn","a",8,"jdn. einladen, etw. zu tun"],["détester","o",46,"hassen, etw. zu tun – Verb des Mögens/Nicht-Mögens"],["empêcher qn","de",17,"jdn. daran hindern, etw. zu tun"],["se décider","a",9,"sich entschließen, etw. zu tun – Achtung, anders als décider!"],["préférer","o",53,"etw. lieber tun – Verb des Mögens"],["avoir le droit","de",30,"das Recht haben, etw. zu tun – Ausdruck mit avoir"],["encourager qn","a",7,"jdn. ermutigen, etw. zu tun"],["il faut","o",49,"man muss etw. tun"]];
+let pos, st1, hl1, sel=null, hintItem1=null;
+function init1(){pos=V.map(()=> "pool");st1=V.map(()=> "");hl1=V.map(()=>0);sel=null;hintItem1=null;$("#hint1").className="hint";$("#m1").className="msg";render1();}
+function render1(){
+ const z={pool:$("#pool"),a:$('.zone.a .in'),de:$('.zone.de .in'),o:$('.zone.o .in')};
+ Object.values(z).forEach(e=>e.innerHTML="");
+ V.forEach((v,i)=>{const b=document.createElement("button");b.className="chip "+st1[i]+(sel===i?" sel":"");b.textContent=v[0];b.dataset.i=i;
+  const locked=st1[i]==="ok"||st1[i]==="shown";b.draggable=!locked;if(locked)b.tabIndex=-1;
+  z[pos[i]].appendChild(b);});
+ pts[0]=st1.filter(s=>s==="ok").length;upd();
+}
+document.addEventListener("click",e=>{
+ const c=e.target.closest(".chip");
+ if(c){e.stopPropagation();const i=+c.dataset.i;if(st1[i]==="ok"||st1[i]==="shown")return;sel=sel===i?null:i;render1();return;}
+ const z=e.target.closest(".zone,#pool");
+ if(z&&sel!==null){move(sel,z.dataset.z);}
+});
+function move(i,to){if(st1[i]==="ok"||st1[i]==="shown")return;pos[i]=to;st1[i]="";sel=null;render1();}
+document.addEventListener("dragstart",e=>{const c=e.target.closest&&e.target.closest(".chip");if(c)e.dataTransfer.setData("text/plain",c.dataset.i);});
+$$(".zone,#pool").forEach(z=>{
+ z.addEventListener("dragover",e=>{e.preventDefault();z.classList.add("target")});
+ z.addEventListener("dragleave",()=>z.classList.remove("target"));
+ z.addEventListener("drop",e=>{e.preventDefault();z.classList.remove("target");const i=e.dataTransfer.getData("text/plain");if(i!=="")move(+i,z.dataset.z);});
+ z.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&sel!==null&&e.target===z){e.preventDefault();move(sel,z.dataset.z);}});
+});
+$("#c1").onclick=()=>{
+ V.forEach((v,i)=>{if(st1[i]==="ok"||st1[i]==="shown")return;st1[i]=pos[i]==="pool"?"":(pos[i]===v[1]?"ok":"bad");});
+ render1();
+ const ok=st1.filter(s=>s==="ok"||s==="shown").length, bad=st1.filter(s=>s==="bad").length, open=pos.filter(p=>p==="pool").length;
+ const m=$("#m1");m.className="msg on "+(ok===18?"good":"warn");
+ m.textContent=ok===18?"Super – alle Verben sind richtig einsortiert!":
+  `${pts[0]} richtig.`+(bad?` ${bad} ${bad===1?"Verb steht":"Verben stehen"} in der falschen Spalte (rot) – tippe es an und verschiebe es.`:"")+(open?` ${open} noch nicht einsortiert.`:"");
+};
+$("#h1").onclick=()=>{
+ let i=hintItem1;
+ if(i===null||st1[i]==="ok"||st1[i]==="shown"){i=st1.findIndex(s=>s==="bad");if(i<0)i=pos.findIndex((p,k)=>p==="pool");if(i<0)i=st1.findIndex(s=>s==="");}
+ if(i<0){$("#hint1").className="hint on";$("#hint1").textContent="Alles erledigt – kein Tipp nötig!";return;}
+ hintItem1=i;show1(i);
+};
+function show1(i){
+ const v=V[i],h=$("#hint1");h.className="hint on";
+ if(hl1[i]===0){hl1[i]=1;tips++;upd();}
+ h.innerHTML="";const p=document.createElement("div");
+ p.innerHTML=`<b>Tipp zu „${v[0]}“:</b> ${v[3]}. Schau im Lernblatt bei <b>Nr. ${v[2]}</b> nach – in welcher Farbe steht es?`;
+ h.appendChild(p);
+ const r=document.createElement("div");r.className="row";
+ const b=document.createElement("button");b.className="sec";b.textContent="Lösung zeigen";
+ b.onclick=()=>{pos[i]=v[1];st1[i]="shown";shown++;hintItem1=null;h.innerHTML=`<b>${v[0]}</b> gehört zu <b>${LBL[v[1]]}</b> + Infinitiv (Nr. ${v[2]}).`;render1();};
+ r.appendChild(b);h.appendChild(r);
+}
+$("#r1").onclick=init1;
+
+/* ---------- Ü2 ---------- */
+const STORY=[
+"Malik a 16 ans et il rêve {1} devenir journaliste. L’année dernière, il a décidé {2} faire un stage à la rédaction d’un journal local. Au début, il avait peur {3} ne pas être à la hauteur, mais sa prof de français l’a encouragé {4} envoyer sa candidature. Il a dû {5} attendre deux semaines, puis le rédacteur en chef l’a invité {6} passer un entretien. Et Malik a réussi {7} le convaincre !",
+"Pendant son stage, il a appris {8} écrire des articles courts et il a eu la chance {9} accompagner une journaliste à une conférence de presse. Là-bas, on lui a permis {10} poser des questions au maire. Mais attention : on lui avait interdit {11} publier quoi que ce soit sans l’accord de sa cheffe. Un jour, il a oublié {12} vérifier une information … Heureusement, sa cheffe l’a empêché {13} faire une grosse erreur et lui a dit {14} toujours contrôler ses sources.",
+"Aujourd’hui, Malik sait {15} écrire un bon article et il est prêt {16} continuer dans cette voie. Il vient {17} recevoir une lettre : le journal lui propose {18} revenir l’été prochain. Comme il adore {19} écrire, il veut {20} accepter tout de suite !"];
+const A2=[["de","rêver … faire qc",24],["de","décider … faire qc",14],["de","avoir peur … faire qc",27],["a","encourager qn … faire qc",7],["o","devoir + Infinitiv – Modalverben brauchen keine Präposition",47],["a","inviter qn … faire qc",8],["a","réussir … faire qc",3],["a","apprendre … faire qc",2],["d","avoir la chance … faire qc – und achte auf den Anfangsbuchstaben von „accompagner“!",28],["de","permettre à qn … faire qc – die Person steht mit à, der Infinitiv mit …?",21],["de","interdire à qn … faire qc",19],["de","oublier … faire qc",20],["de","empêcher qn … faire qc",17],["de","dire à qn … faire qc",16],["o","savoir + Infinitiv (wissen, wie es geht)",54],["a","être prêt … faire qc",11],["de","Malik hat den Brief <i>gerade</i> erhalten. venir … faire qc = gerade etw. getan haben – nicht verwechseln mit venir faire qc (kommen, um …)!",25],["de","proposer à qn … faire qc",23],["o","adorer + Infinitiv – Verb des Mögens",43],["o","vouloir + Infinitiv – Modalverb",55]];
+let st2,hl2;
+function init2(){
+ st2=A2.map(()=> "");hl2=A2.map(()=>0);
+ $("#story").innerHTML=STORY.map(p=>"<p>"+p.replace(/\{(\d+)\}/g,(m,n)=>`<span class="gap"><sup>${n}</sup><select id="g${n}" aria-label="Lücke ${n}"><option value="">…</option><option value="a">à</option><option value="de">de</option><option value="d">d’</option><option value="o">∅</option></select><button class="q" id="q${n}" hidden aria-label="Tipp zu Lücke ${n}">?</button></span>`)+"</p>").join("");
+ $$("#story .q").forEach(b=>b.onclick=()=>hint2(+b.id.slice(1)-1));
+ $$("#story select").forEach(s=>s.onchange=()=>{const i=+s.id.slice(1)-1;if(st2[i]==="bad"){st2[i]="";s.className="";}});
+ $("#hint2").className="hint";$("#m2").className="msg";pts[1]=0;upd();
+}
+function hint2(i){
+ const a=A2[i],h=$("#hint2");h.className="hint on";
+ if(hl2[i]===0){hl2[i]=1;tips++;upd();}
+ h.innerHTML=`<b>Tipp zu (${i+1}):</b> ${a[1]} <span style="color:var(--mut)">(Lernblatt Nr. ${a[2]})</span><div class="row"><button class="sec" id="sol2">Lösung zeigen</button></div>`;
+ $("#sol2").onclick=()=>{const s=$("#g"+(i+1));s.value=a[0];s.className="shown";s.disabled=true;$("#q"+(i+1)).hidden=true;st2[i]="shown";shown++;
+  h.innerHTML=`Lösung (${i+1}): <b>${LBL[a[0]]}</b>`;upd();};
+}
+$("#c2").onclick=()=>{
+ A2.forEach((a,i)=>{if(st2[i]==="ok"||st2[i]==="shown")return;const s=$("#g"+(i+1));if(!s.value){st2[i]="";s.className="";return;}
+  const ok=s.value===a[0];st2[i]=ok?"ok":"bad";s.className=st2[i];s.disabled=ok;$("#q"+(i+1)).hidden=ok;});
+ pts[1]=st2.filter(s=>s==="ok").length;upd();
+ const fin=st2.filter(s=>s==="ok"||s==="shown").length,bad=st2.filter(s=>s==="bad").length,open=st2.filter(s=>s==="").length;
+ const m=$("#m2");m.className="msg on "+(fin===20?"good":"warn");
+ m.textContent=fin===20?"Très bien – der Text ist komplett!":`${pts[1]} richtig.`+(bad?` ${bad} falsch (rot) – ändere die Antwort oder tippe auf ? für einen Tipp.`:"")+(open?` ${open} Lücke${open>1?"n":""} noch leer.`:"");
+};
+$("#r2").onclick=init2;
+
+/* ---------- Ü3 ---------- */
+const S3=[["Ma mère est stricte : elle me","ranger ma chambre tous les samedis.","Präsens","fait","Die Mutter ist streng – erlaubt sie es, oder bringt sie dich dazu?","Verb: faire · Präsens · elle …"],
+["Mes parents ne me","pas regarder la télé après 22 heures.","Präsens","laissent","Es geht darum, ob die Eltern etwas erlauben.","Verb: laisser · Präsens · ils …"],
+["Ce film était tellement triste ! Il m’a","pleurer.","Partizip","fait","Der Film hat dich zum Weinen gebracht.","Verb: faire · Passé composé · Partizip"],
+["Le prof est sympa : il nous","choisir le sujet de notre exposé.","Präsens","laisse","Der Lehrer ist nett – er erlaubt uns, das Thema zu wählen.","Verb: laisser · Präsens · il …"],
+["Arrête avec tes blagues ! Tu me","rire !","Präsens","fais","Deine Witze bringen mich zum Lachen.","Verb: faire · Präsens · tu …"],
+["Cet été, mes parents m’ont enfin","partir en vacances avec mes amis.","Partizip","laissé","Endlich haben die Eltern es erlaubt.","Verb: laisser · Passé composé · Partizip"]];
+let st3,hl3;
+function init3(){
+ st3=S3.map(()=> "");hl3=S3.map(()=>0);
+ $("#items3").innerHTML=S3.map((s,i)=>`<li><div class="s"><span class="lbl">${"abcdef"[i]})</span>${s[0]} <input type="text" id="t${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Lücke ${"abcdef"[i]}"> ${s[1]}<span class="tense">(${s[2]})</span> <button class="q" id="p${i}" hidden aria-label="Tipp">?</button></div><div class="ih" id="ih${i}"></div></li>`).join("");
+ S3.forEach((s,i)=>{$("#p"+i).onclick=()=>hint3(i);$("#t"+i).oninput=()=>{if(st3[i]==="bad"){st3[i]="";$("#t"+i).className="";}};});
+ $("#m3").className="msg";pts[2]=0;upd();
+}
+const norm=t=>t.trim().toLowerCase().replace(/\s+/g," ");
+function hint3(i){
+ const s=S3[i],h=$("#ih"+i);h.className="ih on";
+ if(hl3[i]===0){tips++;}
+ hl3[i]++;upd();
+ if(hl3[i]===1)h.innerHTML=`💡 ${s[4]}`;
+ else if(hl3[i]===2)h.innerHTML=`💡 ${s[4]}<br>💡 ${s[5]}<div style="margin-top:6px"><button class="sec" style="min-height:34px;padding:2px 12px;font-size:14px" id="sol3_${i}">Lösung zeigen</button></div>`;
+ const b=$("#sol3_"+i);if(b)b.onclick=()=>{const t=$("#t"+i);t.value=s[3];t.className="shown";t.disabled=true;$("#p"+i).hidden=true;st3[i]="shown";shown++;h.innerHTML=`Lösung: <b>${s[3]}</b>`;upd();};
+}
+$("#c3").onclick=()=>{
+ S3.forEach((s,i)=>{if(st3[i]==="ok"||st3[i]==="shown")return;const t=$("#t"+i);if(!norm(t.value)){st3[i]="";t.className="";return;}
+  const ok=norm(t.value)===s[3];st3[i]=ok?"ok":"bad";t.className=st3[i];t.disabled=ok;$("#p"+i).hidden=ok;if(ok)$("#ih"+i).className="ih";});
+ pts[2]=st3.filter(s=>s==="ok").length;upd();
+ const fin=st3.filter(s=>s==="ok"||s==="shown").length,bad=st3.filter(s=>s==="bad").length,open=st3.filter(s=>s==="").length;
+ const m=$("#m3");m.className="msg on "+(fin===6?"good":"warn");
+ m.textContent=fin===6?"Parfait – laisser und faire sitzen!":`${pts[2]} richtig.`+(bad?` ${bad} falsch (rot) – tippe auf ? für einen Tipp.`:"")+(open?` ${open} noch leer.`:"");
+};
+$("#r3").onclick=init3;
+
+/* ---------- Gesamt ---------- */
+function upd(){
+ const t=pts[0]+pts[1]+pts[2];
+ $("#tot").innerHTML=`${t} <small>/ 44 Punkte</small>`;$("#bar").style.width=(t/44*100)+"%";
+ $("#tips").textContent=tips;$("#shown").textContent=shown;
+ const f=[st1?st1.filter(s=>s==="ok"||s==="shown").length:0,st2?st2.filter(s=>s==="ok"||s==="shown").length:0,st3?st3.filter(s=>s==="ok"||s==="shown").length:0];
+ [[1,18],[2,20],[3,6]].forEach(([n,max],k)=>{const e=$("#n"+n);e.textContent=pts[k]+"/"+max;e.className=f[k]===max?"done":"";});
+ $("#allDone").className="done-banner"+(f[0]===18&&f[1]===20&&f[2]===6?" on":"");
+}
+const tabs=["trier","malik","lassen"];
+function route(){const h=location.hash.slice(1);const t=tabs.includes(h)?h:"trier";
+ tabs.forEach(x=>{$("#s-"+x).hidden=x!==t;$(`nav a[data-t=${x}]`).setAttribute("aria-current",x===t);});}
+window.addEventListener("hashchange",route);
+init1();init2();init3();route();
+}
+</script>
+</body>
+</html>

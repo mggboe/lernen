@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Système politique : exercices</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm, encouraging school workbook — clear tasks, instant feedback, nothing decorative.
+   IDEA: a civic exercise booklet of the République: blue cover band, white pages, red as the stamp.
+   PICTURE: the institution diagrams themselves, large and interactive, are the picture.
+   COLOUR and TYPE: bleu République dominant, white pages, red accent; Archivo titles, Source Sans 3 text.
+   LAYOUT: blue band with title and score, tab row, one exercise at a time in a single readable column. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1424);--page:light-dark(#f4f6fb,#141d33);--ink:light-dark(#141a2b,#e9ecf5);--mute:light-dark(#566079,#a3acc4);
+--blue:light-dark(#1d3f8f,#8fb0ff);--band:#1d3f8f;--red:light-dark(#c8102e,#ff6b7f);--line:light-dark(#d5dbe8,#2b3654);
+--ok:light-dark(#18794e,#5fd49a);--okbg:light-dark(#e3f5eb,#123526);--ko:light-dark(#b42318,#ff8a80);--kobg:light-dark(#fdeceb,#3a1717);
+--chip:light-dark(#ffffff,#1b2642);--sel:light-dark(#fff3c4,#4a3d0c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Archivo,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+header{background:var(--band);color:#fff;padding:clamp(24px,4vw,44px) max(5vw,16px) 22px}
+header .in{max-width:1000px;margin:auto;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(28px,4.4vw,44px);font-weight:800}
+header p{margin:8px 0 0;color:#d6def3;max-width:60ch}
+.score{background:#fff;color:#1d3f8f;border-radius:12px;padding:10px 16px;font-weight:700;white-space:nowrap}
+.score b{font-family:Archivo;font-size:26px;color:#c8102e}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1000px;margin:auto;padding:8px max(5vw,16px) 0;overflow-x:auto}
+nav a{flex:none;padding:10px 14px 12px;color:var(--mute);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+nav a[aria-current]{color:var(--blue);border-color:var(--red)}
+nav a .d{color:var(--ok);margin-left:4px}
+main{max-width:1000px;margin:auto;padding:28px max(5vw,16px) 64px}
+section{display:none}section.on{display:block}
+h2{font-size:30px;margin-bottom:6px}
+.task{color:var(--mute);margin:0 0 20px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 18px;border-radius:10px;border:1.5px solid var(--blue);background:var(--blue);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--blue)}
+button:focus-visible,select:focus-visible,.chip:focus-visible,.zone:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.res{font-weight:700}
+/* vrai/faux */
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:var(--page)}
+.q p{margin:0 0 10px;font-weight:600}
+.q .row{display:flex;flex-wrap:wrap;gap:8px}
+.q button{min-width:96px}
+.q button.pick{background:transparent;color:var(--blue)}
+.q button.pick.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.q button.pick.ko{background:var(--kobg);border-color:var(--ko);color:var(--ko)}
+.q button:disabled{cursor:default}
+.fb{margin-top:10px;font-size:16px}
+.fb.ok{color:var(--ok)}.fb.ko{color:var(--ko)}
+.alt{margin-top:10px;display:grid;gap:8px}
+.alt button{text-align:left;font-weight:400;background:var(--bg);color:var(--ink);border-color:var(--line)}
+/* chips & zones */
+.bank{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border:1.5px dashed var(--line);border-radius:12px;min-height:64px;margin-bottom:18px;background:var(--page)}
+.bank:empty::after{content:"Toutes les étiquettes sont placées.";color:var(--mute);align-self:center}
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:8px;border:1.5px solid var(--blue);background:var(--chip);color:var(--ink);font-weight:600;font-size:15px;cursor:grab;user-select:none;touch-action:manipulation;line-height:1.2}
+.chip.sel{background:var(--sel);border-color:var(--red)}
+.hint{font-size:15px;color:var(--mute);margin:-8px 0 14px}
+.diagram{position:relative;width:100%;aspect-ratio:1000/690;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.diagram svg{position:absolute;inset:0;width:100%;height:100%}
+.zone{position:absolute;display:flex;align-items:center;justify-content:center;padding:2px;border-radius:8px;cursor:pointer}
+.zone:empty{border:2px dashed rgba(29,63,143,.55);background:rgba(255,255,255,.35)}
+.zone .chip{font-size:clamp(9px,1.6vw,15px);min-height:0;padding:3px 6px;text-align:center;max-width:100%}
+.zone.ok .chip,td.zone.ok .chip{border-color:var(--ok);background:var(--okbg)}
+.zone.ko .chip,td.zone.ko .chip{border-color:var(--ko);background:var(--kobg)}
+.zone.ok::after,.zone.ko::after{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;color:#fff;font-size:13px;display:grid;place-items:center;font-weight:700}
+.zone.ok::after{content:"✓";background:#18794e}.zone.ko::after{content:"✗";background:#b42318}
+/* tables */
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:middle}
+th{background:var(--page)}
+td.zone{position:relative;display:table-cell;height:56px;min-width:120px}
+td.zone:empty{border:1px solid var(--line);background:transparent;box-shadow:inset 0 0 0 2px var(--page)}
+td.zone .chip{font-size:15px;padding:5px 9px}
+select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+select.ok{border-color:var(--ok);background:var(--okbg)}select.ko{border-color:var(--ko);background:var(--kobg)}
+.legend{columns:2 260px;margin:0 0 18px;padding:12px 16px;background:var(--page);border-radius:12px;font-size:16px}
+.legend div{break-inside:avoid;padding:2px 0}
+.legend b{color:var(--blue);display:inline-block;width:1.6em}
+/* vocab */
+.card{border:1px solid var(--line);border-radius:14px;padding:24px;background:var(--page);text-align:center}
+.card .term{font-family:Archivo;font-size:clamp(24px,4vw,34px);margin:6px 0 18px;color:var(--blue)}
+.card .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.card .opts button{background:var(--bg);color:var(--ink);border-color:var(--line);font-weight:600}
+.card .opts button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.card .opts button.ko{background:var(--kobg);border-color:var(--ko);color:var(--ko)}
+.meter{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:18px}.meter i{display:block;height:100%;background:var(--red);transition:width .3s}
+details{margin-top:24px}summary{cursor:pointer;font-weight:600;color:var(--blue)}
+.vl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2px 24px;margin-top:10px;font-size:16px}
+.vl div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:5px 0}.vl i{color:var(--mute);text-align:right}
+footer{color:var(--mute);font-size:14px;text-align:center;padding:0 16px 32px}
+@media(max-width:600px){
+ th,td{padding:6px}
+ .cmp thead{display:none}.cmp tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--line);padding:8px 0}
+ .cmp td:first-child{grid-column:1/-1;border:0;font-weight:700;background:none}
+ .cmp td.zone{min-width:0}
+ .cmp td.zone::before{content:attr(data-l);position:absolute;top:2px;left:6px;font-size:12px;color:var(--mute)}
+ .cmp td.zone{padding-top:20px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in">
+ <div><h1>Le système politique en France et en Allemagne</h1>
+ <p>Exercices interactifs avec autocorrection. Travaillez avec votre fiche d'information.</p></div>
+ <div class="score" aria-live="polite">Score total <b id="tot">0</b> / <span id="max">0</span></div>
+</div></header>
+<nav><div class="scroll" id="tabs"></div></nav>
+<main>
+
+<section id="vrai-faux">
+ <h2>Vrai ou faux&nbsp;?</h2>
+ <p class="task">Choisissez « vrai » ou « faux ». Si l'affirmation est fausse, choisissez ensuite la bonne version.</p>
+ <div id="vf"></div>
+ <div class="btns"><button class="ghost" data-reset="vf">Recommencer</button><span class="res" id="vf-res"></span></div>
+</section>
+
+<section id="schema-fr">
+ <h2>Les institutions de la Ve République</h2>
+ <p class="task">Placez les étiquettes dans le schéma : touchez une étiquette, puis la case. Sur ordinateur, vous pouvez aussi glisser-déposer.</p>
+ <div class="bank" id="sf-bank"></div>
+ <p class="hint">Touchez une étiquette déjà placée pour la remettre dans la réserve.</p>
+ <div class="diagram" id="sf-dia"><svg xmlns="http://www.w3.org/2000/svg" width="1000" height="690" viewBox="0 0 1000 690"><defs><marker id="ahfr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs><rect width="1000" height="690" fill="white"/><rect x="360" y="20" width="280" height="75" rx="8" fill="#FBE3DC" stroke="#C0504D" stroke-width="2"/><rect x="330" y="150" width="390" height="95" rx="10" fill="#FBE3DC" fill-opacity="0.45" stroke="#C0504D" stroke-width="1.5" stroke-dasharray="6 4"/><text x="710" y="167" text-anchor="end" font-family="Liberation Sans, Arial, sans-serif" font-size="12" font-style="italic" fill="#C0504D">Gouvernement</text><rect x="345" y="178" width="155" height="55" rx="8" fill="#FBE3DC" stroke="#C0504D" stroke-width="2"/><rect x="560" y="178" width="145" height="55" rx="8" fill="#FBE3DC" stroke="#C0504D" stroke-width="2"/><text x="632.5" y="209.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="14" font-weight="bold" fill="#222">Ministres</text><rect x="330" y="290" width="390" height="135" rx="10" fill="#DCEAF5" fill-opacity="0.45" stroke="#2E6DA4" stroke-width="1.5" stroke-dasharray="6 4"/><text x="710" y="307" text-anchor="end" font-family="Liberation Sans, Arial, sans-serif" font-size="12" font-style="italic" fill="#2E6DA4">Parlement</text><rect x="350" y="320" width="165" height="90" rx="8" fill="#DCEAF5" stroke="#2E6DA4" stroke-width="2"/><rect x="535" y="320" width="165" height="90" rx="8" fill="#DCEAF5" stroke="#2E6DA4" stroke-width="2"/><rect x="20" y="290" width="200" height="90" rx="8" fill="#E8E0F2" stroke="#6A4C93" stroke-width="2"/><rect x="20" y="470" width="230" height="75" rx="8" fill="#FFF2CC" stroke="#B8860B" stroke-width="2"/><rect x="250" y="620" width="500" height="55" rx="8" fill="#FFF2CC" stroke="#B8860B" stroke-width="2"/><path d="M 750,647 L 975,647 L 975,40 L 640,40" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ahfr)"/><text x="968" y="400" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#333" transform="rotate(-90 968 400)"><tspan x="968" dy="0">élisent au suffrage universel direct</tspan></text><path d="M 640,75 L 900,75 L 900,377 L 700,377" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ahfr)"/><text x="893" y="230" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#333" transform="rotate(-90 893 230)"><tspan x="893" dy="0">peut dissoudre</tspan></text><path d="M 422,95 L 422,178" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ahfr)"/><text x="430" y="140" text-anchor="start" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#333"><tspan x="430" dy="0">nomme</tspan></text><path d="M 500,206 L 560,206" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ahfr)"/><text x="530" y="199" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#333"><tspan x="530" dy="0">propose</tspan></text><path d="M 617,320 L 617,245" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ahfr)"/><text x="625" y="262" text-anchor="start" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#333"><tspan x="625" dy="0">contrôle, peut renverser</tspan><tspan x="625" dy="12.5">(motion de censure)</tspan></text><path d="M 360,57 L 120,57 L 120,290" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ahfr)"/><text x="128" y="170" text-anchor="start" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#333"><tspan x="128" dy="0">nomme 3 membres</tspan></text><path d="M 330,318 L 220,318" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ahfr)"/><text x="275" y="296" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-style="italic" fill="#333"><tspan x="275" dy="0">leurs présidents en</tspan><tspan x="275" dy="12">nomment 3 chacun</tspan></text><path d="M 220,362 L 330,362" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ahfr)"/><text x="275" y="380" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-style="italic" fill="#333"><tspan x="275" dy="0">contrôle la</tspan><tspan x="275" dy="12">constitutionnalité</tspan><tspan x="275" dy="12">des lois</tspan></text><path d="M 250,507 L 432,507 L 432,410" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ahfr)"/><text x="440" y="470" text-anchor="start" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#333"><tspan x="440" dy="0">élisent (suffrage</tspan><tspan x="440" dy="12.5">universel indirect)</tspan></text><path d="M 250,647 L 135,647 L 135,545" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ahfr)"/><text x="143" y="590" text-anchor="start" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#333"><tspan x="143" dy="0">élisent</tspan><tspan x="143" dy="12.5">(élections locales)</tspan></text><path d="M 617,620 L 617,410" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ahfr)"/><text x="625" y="520" text-anchor="start" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#333"><tspan x="625" dy="0">élisent</tspan><tspan x="625" dy="12.5">(suffrage universel</tspan><tspan x="625" dy="12.5">direct)</tspan></text><text x="760" y="470" font-family="Liberation Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#333">Légende</text><rect x="760" y="480" width="22" height="14" rx="3" fill="#FBE3DC" stroke="#C0504D" stroke-width="1.5"/><text x="790" y="492" font-family="Liberation Sans, Arial, sans-serif" font-size="12" fill="#333">pouvoir exécutif</text><rect x="760" y="502" width="22" height="14" rx="3" fill="#DCEAF5" stroke="#2E6DA4" stroke-width="1.5"/><text x="790" y="514" font-family="Liberation Sans, Arial, sans-serif" font-size="12" fill="#333">pouvoir législatif</text><rect x="760" y="524" width="22" height="14" rx="3" fill="#E8E0F2" stroke="#6A4C93" stroke-width="1.5"/><text x="790" y="536" font-family="Liberation Sans, Arial, sans-serif" font-size="12" fill="#333">contrôle constitutionnel</text><rect x="760" y="546" width="22" height="14" rx="3" fill="#FFF2CC" stroke="#B8860B" stroke-width="1.5"/><text x="790" y="558" font-family="Liberation Sans, Arial, sans-serif" font-size="12" fill="#333">électeurs</text></svg></div>
+ <div class="btns"><button data-check="sf">Vérifier</button><button class="ghost" data-sol="sf">Solution</button><button class="ghost" data-reset="sf">Recommencer</button><span class="res" id="sf-res"></span></div>
+</section>
+
+<section id="schema-de">
+ <h2>Les institutions de la République fédérale</h2>
+ <p class="task">Même exercice pour l'Allemagne.</p>
+ <div class="bank" id="sd-bank"></div>
+ <p class="hint">Touchez une étiquette déjà placée pour la remettre dans la réserve.</p>
+ <div class="diagram" id="sd-dia"><svg xmlns="http://www.w3.org/2000/svg" width="1000" height="690" viewBox="0 0 1000 690"><defs><marker id="ahde" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs><rect width="1000" height="690" fill="white"/><rect x="360" y="20" width="280" height="75" rx="8" fill="#FBE3DC" stroke="#C0504D" stroke-width="2"/><rect x="20" y="140" width="200" height="85" rx="8" fill="#DCEAF5" stroke="#2E6DA4" stroke-width="2"/><rect x="330" y="150" width="390" height="95" rx="10" fill="#FBE3DC" fill-opacity="0.45" stroke="#C0504D" stroke-width="1.5" stroke-dasharray="6 4"/><text x="710" y="167" text-anchor="end" font-family="Liberation Sans, Arial, sans-serif" font-size="12" font-style="italic" fill="#C0504D">Gouvernement fédéral</text><rect x="345" y="178" width="155" height="55" rx="8" fill="#FBE3DC" stroke="#C0504D" stroke-width="2"/><rect x="560" y="178" width="145" height="55" rx="8" fill="#FBE3DC" stroke="#C0504D" stroke-width="2"/><text x="632.5" y="209.0" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="14" font-weight="bold" fill="#222">Ministres fédéraux</text><rect x="330" y="290" width="390" height="135" rx="10" fill="#DCEAF5" fill-opacity="0.45" stroke="#2E6DA4" stroke-width="1.5" stroke-dasharray="6 4"/><text x="710" y="307" text-anchor="end" font-family="Liberation Sans, Arial, sans-serif" font-size="12" font-style="italic" fill="#2E6DA4">Législation fédérale</text><rect x="350" y="320" width="165" height="90" rx="8" fill="#DCEAF5" stroke="#2E6DA4" stroke-width="2"/><rect x="535" y="320" width="165" height="90" rx="8" fill="#E2F0D9" stroke="#548235" stroke-width="2"/><rect x="20" y="290" width="200" height="90" rx="8" fill="#E8E0F2" stroke="#6A4C93" stroke-width="2"/><rect x="770" y="460" width="210" height="90" rx="8" fill="#E2F0D9" stroke="#548235" stroke-width="2"/><rect x="250" y="620" width="500" height="55" rx="8" fill="#FFF2CC" stroke="#B8860B" stroke-width="2"/><path d="M 120,140 L 120,57 L 360,57" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ahde)"/><text x="128" y="100" text-anchor="start" font-family="Liberation Sans, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#333"><tspan x="128" dy="0">élit pour 5 ans</tspan></text><path d="M 422,95 L 422,178" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ahde)"/><text x="430" y="125" text-anchor="start" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#333"><tspan x="430" dy="0">propose au Bundestag,</tspan><tspan x="430" dy="12.5">puis nomme</tspan></text><path d="M 500,206 L 560,206" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ahde)"/><text x="530" y="199" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#333"><tspan x="530" dy="0">choisit</tspan></text><path d="M 470,320 L 470,233" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ahde)"/><text x="478" y="258" text-anchor="start" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#333"><tspan x="478" dy="0">élit, contrôle, peut renverser</tspan><tspan x="478" dy="12.5">(motion de censure constructive)</tspan></text><path d="M 432,620 L 432,410" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ahde)"/><text x="424" y="520" text-anchor="end" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#333"><tspan x="424" dy="0">élisent pour 4 ans</tspan><tspan x="424" dy="12.5">(2 voix, seuil de 5 %)</tspan></text><path d="M 750,647 L 875,647 L 875,550" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ahde)"/><text x="883" y="600" text-anchor="start" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#333"><tspan x="883" dy="0">élisent les</tspan><tspan x="883" dy="12.5">Landtage</tspan></text><path d="M 875,460 L 875,365 L 700,365" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ahde)"/><text x="883" y="400" text-anchor="start" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#333"><tspan x="883" dy="0">envoient des</tspan><tspan x="883" dy="12.5">membres de leur</tspan><tspan x="883" dy="12.5">gouvernement</tspan></text><path d="M 330,318 L 220,318" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ahde)"/><text x="275" y="296" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-style="italic" fill="#333"><tspan x="275" dy="0">Bundestag et Bundesrat</tspan><tspan x="275" dy="12">élisent 8 juges chacun</tspan></text><path d="M 220,362 L 330,362" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#ahde)"/><text x="275" y="380" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="10" font-style="italic" fill="#333"><tspan x="275" dy="0">contrôle la conformité</tspan><tspan x="275" dy="12">des lois à la Loi</tspan><tspan x="275" dy="12">fondamentale</tspan></text><path d="M 250,647 L 120,647 L 120,380" fill="none" stroke="#333" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#ahde)"/><text x="128" y="560" text-anchor="start" font-family="Liberation Sans, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#333"><tspan x="128" dy="0">peuvent saisir la Cour</tspan><tspan x="128" dy="12.5">(recours constitutionnel)</tspan></text><text x="520" y="470" font-family="Liberation Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#333">Légende</text><rect x="520" y="480" width="22" height="14" rx="3" fill="#FBE3DC" stroke="#C0504D" stroke-width="1.5"/><text x="550" y="492" font-family="Liberation Sans, Arial, sans-serif" font-size="12" fill="#333">pouvoir exécutif</text><rect x="520" y="502" width="22" height="14" rx="3" fill="#DCEAF5" stroke="#2E6DA4" stroke-width="1.5"/><text x="550" y="514" font-family="Liberation Sans, Arial, sans-serif" font-size="12" fill="#333">pouvoir législatif</text><rect x="520" y="524" width="22" height="14" rx="3" fill="#E8E0F2" stroke="#6A4C93" stroke-width="1.5"/><text x="550" y="536" font-family="Liberation Sans, Arial, sans-serif" font-size="12" fill="#333">contrôle constitutionnel</text><rect x="520" y="546" width="22" height="14" rx="3" fill="#E2F0D9" stroke="#548235" stroke-width="1.5"/><text x="550" y="558" font-family="Liberation Sans, Arial, sans-serif" font-size="12" fill="#333">Länder</text><rect x="520" y="568" width="22" height="14" rx="3" fill="#FFF2CC" stroke="#B8860B" stroke-width="1.5"/><text x="550" y="580" font-family="Liberation Sans, Arial, sans-serif" font-size="12" fill="#333">électeurs</text></svg></div>
+ <div class="btns"><button data-check="sd">Vérifier</button><button class="ghost" data-sol="sd">Solution</button><button class="ghost" data-reset="sd">Recommencer</button><span class="res" id="sd-res"></span></div>
+</section>
+
+<section id="qui-fait-quoi">
+ <h2>Qui fait quoi&nbsp;?</h2>
+ <p class="task">Associez chaque fonction à la bonne institution.</p>
+ <div class="legend" id="qf-leg"></div>
+ <table><tbody id="qf"></tbody></table>
+ <div class="btns"><button data-check="qf">Vérifier</button><button class="ghost" data-sol="qf">Solution</button><button class="ghost" data-reset="qf">Recommencer</button><span class="res" id="qf-res"></span></div>
+</section>
+
+<section id="comparaison">
+ <h2>France – Allemagne&nbsp;: comparez</h2>
+ <p class="task">Placez chaque étiquette dans la bonne case du tableau.</p>
+ <div class="bank" id="cp-bank"></div>
+ <table class="cmp"><thead><tr><th>Critère</th><th>France</th><th>Allemagne</th></tr></thead><tbody id="cp"></tbody></table>
+ <div class="btns"><button data-check="cp">Vérifier</button><button class="ghost" data-sol="cp">Solution</button><button class="ghost" data-reset="cp">Recommencer</button><span class="res" id="cp-res"></span></div>
+</section>
+
+<section id="vocabulaire">
+ <h2>Vocabulaire spécifique</h2>
+ <p class="task">Série de 10 mots. Choisissez la bonne traduction.</p>
+ <div class="btns" style="margin:0 0 16px"><button class="ghost" id="vdir">Sens : français → allemand</button></div>
+ <div class="card" id="vc"></div>
+ <details><summary>Voir la liste complète</summary><div class="vl" id="vlist"></div></details>
+</section>
+
+</main>
+<footer>Fiche « Le système politique en France et en Allemagne » · état : décembre 2026</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- data ---------- */
+const VF=[
+ ["Le président de la République française est élu par le Parlement.",false,["Il est élu au suffrage universel direct par les citoyens.","Il est élu par le Sénat.","Il est nommé par le Premier ministre."]],
+ ["Le chancelier allemand est élu directement par les citoyens.",false,["Il est élu par le Bundestag, sur proposition du président fédéral.","Il est élu par l'Assemblée fédérale.","Il est nommé par le Bundesrat."]],
+ ["Les sénateurs français sont élus au suffrage universel indirect.",true,"Oui : ils sont élus par des grands électeurs, surtout des élus locaux."],
+ ["Le président fédéral allemand fixe les grandes orientations de la politique.",false,["C'est le chancelier qui fixe les grandes orientations.","C'est le Bundesrat qui fixe les grandes orientations.","C'est la Cour constitutionnelle qui fixe les grandes orientations."]],
+ ["En France, l'Assemblée nationale peut renverser le gouvernement.",true,"Oui : par une motion de censure."],
+ ["Le Bundesrat est composé de députés élus directement par le peuple.",false,["Il est composé de membres des gouvernements des Länder.","Il est composé de sénateurs élus par des grands électeurs.","Il est composé des 630 députés du Bundestag."]],
+ ["Les régions françaises ont leur propre constitution et votent leurs propres lois.",false,["Les régions ne votent pas de lois ; ce sont les Länder qui ont une constitution.","Seules les régions d'outre-mer ont une constitution.","Les régions ont une constitution, mais pas de parlement."]],
+ ["Le président de la République peut dissoudre l'Assemblée nationale.",true,"Oui : au plus une fois par an."],
+ ["En Allemagne, un seul parti gouverne en général sans partenaire.",false,["En général, il faut former une coalition.","Le président fédéral gouverne seul.","Le Bundesrat choisit le parti qui gouverne."]],
+ ["En Allemagne, chaque citoyen peut saisir la Cour constitutionnelle fédérale.",true,"Oui : par un recours constitutionnel."]
+];
+// zones: [id, label, x, y, w, h] in diagram units (1000 x 690)
+const SF=[["pres","Président de la République",360,20,280,75],["pm","Premier ministre",345,178,155,55],["sen","Sénat",350,320,165,90],["an","Assemblée nationale",535,320,165,90],["cc","Conseil constitutionnel",20,290,200,90],["ge","grands électeurs",20,470,230,75],["cit","citoyens électeurs",250,620,500,55]];
+const SD=[["pres","Président fédéral",360,20,280,75],["bv","Assemblée fédérale",20,140,200,85],["ch","Chancelier",345,178,155,55],["bt","Bundestag",350,320,165,90],["br","Bundesrat",535,320,165,90],["cc","Cour constitutionnelle fédérale",20,290,200,90],["la","16 Länder",770,460,210,90],["cit","citoyens électeurs",250,620,500,55]];
+const INST=["le président de la République","le Premier ministre","l'Assemblée nationale","le Sénat","le Conseil constitutionnel","le chancelier fédéral","le président fédéral","le Bundestag","le Bundesrat","la Cour constitutionnelle fédérale"];
+const L="ABCDEFGHIJ";
+const QF=[["élit le chancelier.","H"],["nomme le Premier ministre.","A"],["représente les Länder au niveau fédéral.","I"],["représente les collectivités territoriales et est élu par des grands électeurs.","D"],["peut être saisi(e) par chaque citoyen (recours constitutionnel).","J"],["fixe les grandes orientations de la politique allemande.","F"],["a le dernier mot en cas de désaccord entre les deux chambres.","C"],["dirige le gouvernement et est responsable devant l'Assemblée nationale.","B"],["est élu(e) par l'Assemblée fédérale et a surtout un rôle représentatif.","G"],["contrôle la régularité de l'élection présidentielle.","E"]];
+const CP=[["Chef de l'État","le président de la République","le président fédéral"],["Chef du gouvernement","le Premier ministre","le chancelier fédéral"],["Élection du chef de l'État","au suffrage universel direct","par l'Assemblée fédérale"],["Durée du mandat du chef de l'État","5 ans, max. 2 mandats consécutifs","5 ans, une seule réélection"],["Qui peut renverser le gouvernement ?","l'Assemblée nationale (motion de censure)","le Bundestag (motion de censure constructive)"],["Deuxième organe législatif","le Sénat","le Bundesrat"],["Organisation territoriale","État centralisé","État fédéral"],["Contrôle des lois","le Conseil constitutionnel","la Cour constitutionnelle fédérale"],["Type de régime","semi-présidentiel","parlementaire"]];
+const VOC=[["le chef de l'État","das Staatsoberhaupt"],["le pouvoir exécutif","die Exekutive"],["le pouvoir législatif","die Legislative"],["le pouvoir judiciaire","die Judikative"],["le suffrage universel direct","die direkte allgemeine Wahl"],["le suffrage universel indirect","die indirekte allgemeine Wahl"],["un scrutin majoritaire à deux tours","eine Mehrheitswahl mit zwei Wahlgängen"],["le second tour","der zweite Wahlgang"],["un mandat","ein Mandat, eine Amtszeit"],["le quinquennat","die fünfjährige Amtszeit"],["nommer qn","jdn. ernennen"],["dissoudre","auflösen"],["renverser le gouvernement","die Regierung stürzen"],["une motion de censure","ein Misstrauensvotum"],["un vote de confiance","eine Vertrauensabstimmung"],["être responsable devant qn","jdm. gegenüber verantwortlich sein"],["la cohabitation","Präsident und Regierung aus gegnerischen Lagern"],["une coalition","eine Koalition"],["un groupe parlementaire","eine Fraktion"],["les grands électeurs","die Wahlleute"],["une circonscription","ein Wahlkreis"],["la Loi fondamentale","das Grundgesetz"],["le Conseil constitutionnel","der (frz.) Verfassungsrat"],["la Cour constitutionnelle fédérale","das Bundesverfassungsgericht"],["un recours constitutionnel","eine Verfassungsbeschwerde"],["l'Assemblée fédérale","die Bundesversammlung"],["une commune","eine Gemeinde"],["la décentralisation","die Dezentralisierung"],["un référendum","ein Volksentscheid"]];
+
+/* ---------- scores & tabs ---------- */
+const TABS=[["vrai-faux","Vrai ou faux"],["schema-fr","Schéma France"],["schema-de","Schéma Allemagne"],["qui-fait-quoi","Qui fait quoi ?"],["comparaison","Comparaison"],["vocabulaire","Vocabulaire"]];
+const KEY={vf:"vrai-faux",sf:"schema-fr",sd:"schema-de",qf:"qui-fait-quoi",cp:"comparaison"};
+const MAX={vf:VF.length,sf:SF.length,sd:SD.length,qf:QF.length,cp:CP.length*2};
+const best={};
+function score(k,n,done){best[k]=Math.max(best[k]||0,n);$("#tot").textContent=Object.values(best).reduce((a,b)=>a+b,0);
+ if(done)document.querySelector(`nav a[href="#${KEY[k]}"]`)?.classList.add("done");renderTabs()}
+$("#max").textContent=Object.values(MAX).reduce((a,b)=>a+b,0);
+function renderTabs(){const cur=location.hash.slice(1)||TABS[0][0];
+ $("#tabs").innerHTML=TABS.map(([h,t])=>{const k=Object.keys(KEY).find(x=>KEY[x]===h);const full=k&&best[k]===MAX[k];
+  return `<a href="#${h}"${h===cur?' aria-current="page"':''}>${t}${full?'<span class="d">✓</span>':''}</a>`}).join("")}
+function route(){const id=TABS.some(t=>t[0]===location.hash.slice(1))?location.hash.slice(1):TABS[0][0];
+ document.querySelectorAll("main section").forEach(s=>s.classList.toggle("on",s.id===id));renderTabs()}
+addEventListener("hashchange",()=>{route();scrollTo({top:0})});
+
+/* ---------- vrai / faux ---------- */
+function vf(){let pts=0,answered=0;const box=$("#vf");
+ box.innerHTML=VF.map((q,i)=>`<div class="q" id="q${i}"><p>${i+1}. ${esc(q[0])}</p><div class="row"><button class="pick" data-i="${i}" data-v="1">Vrai</button><button class="pick" data-i="${i}" data-v="0">Faux</button></div><div class="fb" aria-live="polite"></div><div class="alt"></div></div>`).join("");
+ $("#vf-res").textContent="";
+ const finish=()=>{answered++;if(answered===VF.length){$("#vf-res").textContent=`Résultat : ${pts} / ${VF.length}`;score("vf",pts,true)}};
+ box.onclick=e=>{const b=e.target.closest("button");if(!b)return;const q=b.closest(".q"),i=+q.id.slice(1),item=VF[i];
+  if(b.classList.contains("pick")){q.querySelectorAll(".pick").forEach(x=>x.disabled=true);const said=b.dataset.v==="1",right=said===item[1];
+   b.classList.add(right?"ok":"ko");const fb=q.querySelector(".fb");
+   if(item[1]){fb.className="fb "+(right?"ok":"ko");fb.textContent=(right?"✓ Correct. ":"✗ Non, c'est vrai. ")+item[2];if(right)pts++;finish()}
+   else if(!right){fb.className="fb ko";fb.textContent="✗ Non, c'est faux.";finish()}
+   else{fb.className="fb ok";fb.textContent="✓ Correct, c'est faux. Quelle est la bonne version ?";
+    q.querySelector(".alt").innerHTML=shuffle(item[2].map((t,j)=>[t,j])).map(([t,j])=>`<button data-c="${j}">${esc(t)}</button>`).join("")}}
+  else if(b.dataset.c!==undefined){q.querySelectorAll(".alt button").forEach(x=>{x.disabled=true;if(x.dataset.c==="0")x.style.borderColor="var(--ok)"});
+   const ok=b.dataset.c==="0",fb=q.querySelector(".fb");fb.className="fb "+(ok?"ok":"ko");
+   fb.textContent=ok?"✓ Parfait !":"✗ Pas tout à fait. Bonne version : "+item[2][0];if(ok)pts++;finish()}};
+}
+
+/* ---------- placement (schemas + comparison) ---------- */
+function placer(k,{bank,zones,items}){ // zones: [{id, el, answer}], items: [{id,label}]
+ let sel=null;const placed={};const byId=Object.fromEntries(items.map(x=>[x.id,x]));
+ const chip=it=>`<span class="chip" draggable="true" tabindex="0" role="button" data-id="${it.id}">${esc(it.label)}</span>`;
+ function draw(){const used=new Set(Object.values(placed));
+  bank.innerHTML=items.filter(x=>!used.has(x.id)).map(chip).join("");
+  zones.forEach(z=>{z.el.innerHTML=placed[z.id]?chip(byId[placed[z.id]]):"";z.el.classList.remove("ok","ko")});
+  if(sel)document.querySelector(`#${bank.id} .chip[data-id="${CSS.escape(sel)}"]`)?.classList.add("sel");$(`#${k}-res`).textContent=""}
+ function put(zid,cid){for(const z in placed)if(placed[z]===cid)delete placed[z];placed[zid]=cid;sel=null;draw()}
+ bank.addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;sel=sel===c.dataset.id?null:c.dataset.id;draw()});
+ bank.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("chip")){e.preventDefault();e.target.click()}});
+ zones.forEach(z=>{z.el.tabIndex=0;z.el.setAttribute("role","button");
+  const act=e=>{const c=e.target.closest(".chip");
+   if(sel)put(z.id,sel);else if(c){delete placed[z.id];sel=c.dataset.id;draw()}};
+  z.el.addEventListener("click",act);z.el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();act(e)}});
+  z.el.addEventListener("dragover",e=>e.preventDefault());
+  z.el.addEventListener("drop",e=>{e.preventDefault();const id=e.dataTransfer.getData("text/plain");if(id)put(z.id,id)})});
+ bank.addEventListener("dragover",e=>e.preventDefault());
+ bank.addEventListener("drop",e=>{e.preventDefault();const id=e.dataTransfer.getData("text/plain");for(const z in placed)if(placed[z]===id)delete placed[z];draw()});
+ document.addEventListener("dragstart",e=>{const c=e.target.closest?.(".chip");if(c&&(bank.contains(c)||zones.some(z=>z.el.contains(c))))e.dataTransfer.setData("text/plain",c.dataset.id)});
+ const ctl={check(){let n=0;zones.forEach(z=>{const ok=placed[z.id]&&byId[placed[z.id]].label===z.answer;if(ok)n++;if(placed[z.id])z.el.classList.add(ok?"ok":"ko")});
+   const all=n===zones.length;$(`#${k}-res`).textContent=all?`Bravo ! ${n} / ${zones.length}`:`${n} / ${zones.length} correct${Object.keys(placed).length<zones.length?" – toutes les cases ne sont pas remplies":""}`;score(k,n,all)},
+  sol(){zones.forEach(z=>{placed[z.id]=items.find(x=>x.label===z.answer).id});sel=null;draw();zones.forEach(z=>z.el.classList.add("ok"));$(`#${k}-res`).textContent="Solution affichée."},
+  reset(){for(const z in placed)delete placed[z];sel=null;items.sort(()=>Math.random()-.5);draw()}};
+ ctl.reset();return ctl}
+
+function schema(k,data){const dia=$(`#${k}-dia`);
+ const zones=data.map(([id,lab,x,y,w,h])=>{const el=document.createElement("div");el.className="zone";el.setAttribute("aria-label","case vide");
+  Object.assign(el.style,{left:x/10+"%",top:y/6.9+"%",width:w/10+"%",height:h/6.9+"%"});dia.appendChild(el);return{id,el,answer:lab}});
+ return placer(k,{bank:$(`#${k}-bank`),zones,items:shuffle(data.map(([id,lab])=>({id:"i"+id,label:lab})))})}
+
+function compare(){const tb=$("#cp");tb.innerHTML=CP.map((r,i)=>`<tr><td>${esc(r[0])}</td><td class="zone" data-l="France" id="cpf${i}"></td><td class="zone" data-l="Allemagne" id="cpd${i}"></td></tr>`).join("");
+ const zones=[],items=[];CP.forEach((r,i)=>{zones.push({id:"f"+i,el:$("#cpf"+i),answer:r[1]},{id:"d"+i,el:$("#cpd"+i),answer:r[2]});items.push({id:"a"+i,label:r[1]},{id:"b"+i,label:r[2]})});
+ return placer("cp",{bank:$("#cp-bank"),zones,items})}
+
+/* ---------- qui fait quoi ---------- */
+const qfCtl={draw(){$("#qf-leg").innerHTML=INST.map((t,i)=>`<div><b>${L[i]}</b>${esc(t)}</div>`).join("");
+  $("#qf").innerHTML=QF.map((q,i)=>`<tr><td>${i+1}. … ${esc(q[0])}</td><td style="width:9.5em"><select id="qs${i}" aria-label="Institution pour la fonction ${i+1}"><option value="">choisir</option>${INST.map((t,j)=>`<option value="${L[j]}">${L[j]} – ${esc(t)}</option>`).join("")}</select></td></tr>`).join("");$("#qf-res").textContent=""},
+ check(){let n=0;QF.forEach((q,i)=>{const s=$("#qs"+i);s.classList.remove("ok","ko");if(!s.value)return;const ok=s.value===q[1];if(ok)n++;s.classList.add(ok?"ok":"ko")});
+  $("#qf-res").textContent=`${n} / ${QF.length} correct`;score("qf",n,n===QF.length)},
+ sol(){QF.forEach((q,i)=>{const s=$("#qs"+i);s.value=q[1];s.classList.remove("ko");s.classList.add("ok")});$("#qf-res").textContent="Solution affichée."},
+ reset(){this.draw()}};
+
+/* ---------- vocab ---------- */
+let dir=0,round=[],pos=0,good=0;
+function vround(){round=shuffle(VOC).slice(0,10);pos=0;good=0;vcard()}
+function vcard(){const c=$("#vc");
+ if(pos>=round.length){c.innerHTML=`<p>Série terminée</p><div class="term">${good} / ${round.length}</div><button id="vnew">Nouvelle série</button>`;$("#vnew").onclick=vround;return}
+ const [fr,de]=round[pos],q=dir?de:fr,a=dir?fr:de;
+ const wrong=shuffle(VOC.filter(v=>v!==round[pos])).slice(0,3).map(v=>dir?v[0]:v[1]);
+ c.innerHTML=`<p>Mot ${pos+1} / ${round.length}</p><div class="term">${esc(q)}</div><div class="opts">${shuffle([a,...wrong]).map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><div class="meter"><i style="width:${pos/round.length*100}%"></i></div>`;
+ c.querySelector(".opts").onclick=e=>{const b=e.target.closest("button");if(!b)return;const ok=b.dataset.o===a;if(ok)good++;
+  c.querySelectorAll(".opts button").forEach(x=>{x.disabled=true;if(x.dataset.o===a)x.classList.add("ok")});if(!ok)b.classList.add("ko");
+  setTimeout(()=>{pos++;vcard()},ok?700:1600)}}
+$("#vdir").onclick=()=>{dir=1-dir;$("#vdir").textContent="Sens : "+(dir?"allemand → français":"français → allemand");vround()};
+$("#vlist").innerHTML=VOC.map(([f,d])=>`<div><span>${esc(f)}</span><i>${esc(d)}</i></div>`).join("");
+
+/* ---------- wire up ---------- */
+const CTL={sf:schema("sf",SF),sd:schema("sd",SD),cp:compare(),qf:qfCtl};
+qfCtl.draw();vf();vround();
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.check)CTL[b.dataset.check].check();
+ if(b.dataset.sol)CTL[b.dataset.sol].sol();
+ if(b.dataset.reset){b.dataset.reset==="vf"?vf():CTL[b.dataset.reset].reset()}});
+route();
+}
+</script>
+</body>
+</html>

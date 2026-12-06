@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mengenangaben mit de – Übung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FCFCF8; --line:#C9D6EE; --line-strong:#A9BBE3; --margin:#E0485A;
+  --ink:#1F3A93; --text:#1E2235; --muted:#5B6280; --ok:#1F8A55; --ok-bg:#E3F4EA;
+  --bad:#C8323F; --bad-bg:#FBE6E8; --hl:#FFE45C; --tile:#FFFFFF; --tile-border:#B8C4E2;
+  --water:#4F86E8; --glass:#7D8AB0;
+  color-scheme: light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#161C30; --line:#232C48; --line-strong:#2E3A5E; --margin:#E8637A;
+    --ink:#9DB8FF; --text:#E7EAF5; --muted:#A3AAC6; --ok:#5FD39A; --ok-bg:#183527;
+    --bad:#FF7F8A; --bad-bg:#3A1C24; --hl:#8A7420; --tile:#1F2742; --tile-border:#3A4775;
+    --water:#6F9BFF; --glass:#8C97BE; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#161C30; --line:#232C48; --line-strong:#2E3A5E; --margin:#E8637A;
+  --ink:#9DB8FF; --text:#E7EAF5; --muted:#A3AAC6; --ok:#5FD39A; --ok-bg:#183527;
+  --bad:#FF7F8A; --bad-bg:#3A1C24; --hl:#8A7420; --tile:#1F2742; --tile-border:#3A4775;
+  --water:#6F9BFF; --glass:#8C97BE; color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  background-color:var(--paper);
+  /* Seyès-Lineatur wie im französischen Heft */
+  background-image:
+    linear-gradient(to right, transparent 46px, var(--margin) 46px, var(--margin) 48px, transparent 48px),
+    repeating-linear-gradient(to bottom, transparent 0 31px, var(--line-strong) 31px 32px),
+    repeating-linear-gradient(to bottom, transparent 0 7px, var(--line) 7px 8px);
+  color:var(--text);
+  font-family:"Lexend", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size:1.0625rem; line-height:1.55;
+  min-height:100vh;
+}
+main{max-width:660px; margin:0 auto; padding:28px 20px 64px 68px}
+@media (max-width:520px){ main{padding:20px 14px 56px 60px} }
+h1{font-family:"Caveat","Comic Sans MS",cursive; color:var(--ink); font-size:2.6rem; line-height:1.05; margin:0 0 4px; font-weight:700}
+.sub{color:var(--muted); margin:0 0 24px; font-size:.95rem}
+.progress{display:flex; gap:10px; margin:0 0 22px; flex-wrap:wrap}
+.step{font-size:.85rem; padding:4px 12px; border-radius:999px; border:1.5px solid var(--tile-border); color:var(--muted); background:var(--paper)}
+.step.now{border-color:var(--ink); color:var(--ink); font-weight:500}
+.step.done{border-color:var(--ok); color:var(--ok)}
+.card{background:var(--paper); border:1.5px solid var(--tile-border); border-radius:14px; padding:22px 20px; box-shadow:0 2px 0 var(--tile-border)}
+.task{font-weight:500; margin:0 0 4px}
+.count{color:var(--muted); font-size:.85rem; margin:0 0 16px}
+.de{font-family:"Caveat",cursive; font-size:1.25em; color:var(--ink)}
+.sentence{font-size:1.3rem; line-height:1.6; margin:6px 0 18px}
+.gap{display:inline-block; min-width:4.2em; border-bottom:2.5px solid var(--ink); text-align:center; color:var(--ink); font-weight:700; padding:0 4px}
+.gap.ok{color:var(--ok); border-color:var(--ok)}
+.german{color:var(--muted); font-size:.95rem; margin:0 0 6px}
+.german b{color:var(--text); font-weight:500; background:linear-gradient(transparent 60%, var(--hl) 60%)}
+.choices{display:flex; flex-wrap:wrap; gap:10px}
+button{font:inherit; cursor:pointer}
+.choice,.tile{background:var(--tile); color:var(--text); border:1.5px solid var(--tile-border); border-radius:10px; padding:10px 18px; font-size:1.05rem; min-height:44px; transition:transform .08s ease}
+.choice:hover,.tile:hover{border-color:var(--ink)}
+.choice:active,.tile:active{transform:scale(.97)}
+.choice.wrong{background:var(--bad-bg); border-color:var(--bad); color:var(--bad); text-decoration:line-through}
+.choice.right{background:var(--ok-bg); border-color:var(--ok); color:var(--ok); font-weight:700}
+.choice:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--ink); outline-offset:2px}
+.feedback{min-height:1.6em; margin:16px 0 0; font-size:.98rem}
+.feedback.ok{color:var(--ok)} .feedback.bad{color:var(--bad)}
+.feedback .red{font-family:"Caveat",cursive; font-size:1.35em; color:var(--margin)}
+.row{display:flex; justify-content:flex-end; margin-top:18px; gap:10px; flex-wrap:wrap}
+.primary{background:var(--ink); color:var(--paper); border:0; border-radius:10px; padding:11px 22px; font-weight:500; min-height:44px}
+.secondary{background:transparent; color:var(--ink); border:1.5px solid var(--ink); border-radius:10px; padding:10px 20px; min-height:44px}
+.primary[hidden],.secondary[hidden]{display:none}
+/* Glas */
+.duo{display:grid; grid-template-columns:1fr 92px; gap:18px; align-items:center}
+@media (max-width:440px){ .duo{grid-template-columns:1fr 70px} }
+.glass svg{width:100%; height:auto; display:block}
+.glass .water{fill:var(--water); opacity:.85; transition:y .7s cubic-bezier(.3,1.4,.5,1), height .7s cubic-bezier(.3,1.4,.5,1)}
+.glass .spill{fill:var(--water); opacity:0; transition:opacity .4s .5s}
+.glass.over .spill{opacity:.85}
+.glass .outline{fill:none; stroke:var(--glass); stroke-width:3}
+.glass .mark{stroke:var(--margin); stroke-width:2; stroke-dasharray:4 3}
+.glass .marklabel{fill:var(--margin); font-family:"Caveat",cursive; font-size:15px}
+/* Satzbau */
+.answer{min-height:58px; border-bottom:2.5px solid var(--ink); display:flex; flex-wrap:wrap; gap:8px; padding:6px 0 10px; margin:4px 0 18px}
+.answer:empty::before{content:"Tippe die Wörter in der richtigen Reihenfolge an."; color:var(--muted); font-size:.92rem; align-self:center}
+.answer .tile{border-color:var(--ink); color:var(--ink)}
+.answer.ok .tile{border-color:var(--ok); color:var(--ok); background:var(--ok-bg)}
+.answer.bad{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tile.used{visibility:hidden}
+/* Ergebnis */
+.score{font-family:"Caveat",cursive; color:var(--margin); font-size:4.2rem; line-height:1; margin:4px 0 6px; transform:rotate(-4deg); display:inline-block}
+.review{margin:16px 0 0; padding:0; list-style:none}
+.review li{padding:8px 0; border-top:1px dashed var(--tile-border); font-size:.95rem}
+.review .fix{color:var(--ok); font-weight:500}
+.rule{margin-top:18px; padding:14px 16px; border-left:4px solid var(--margin); background:var(--tile); border-radius:0 10px 10px 0; font-size:.95rem}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important; animation:none!important} }
+</style>
+</head>
+<body>
+<main>
+  <h1>Combien ?</h1>
+  <p class="sub">Mengenangaben mit <span class="de">de</span> · 3 Stationen · ca. 10 Minuten</p>
+  <div class="progress" id="progress" aria-label="Fortschritt"></div>
+  <section class="card" id="stage" aria-live="polite"></section>
+</main>
+<script>
+(function(){
+  "use strict";
+  // ---------- Daten ----------
+  const S1 = [
+    {a:"Il y a beaucoup", b:"élèves dans la cour.", ans:"d’"},
+    {a:"J’ai trop", b:"devoirs ce soir.", ans:"de"},
+    {a:"Nous n’avons pas", b:"argent pour la sortie.", ans:"d’"},
+    {a:"À la cantine, il n’y a plus", b:"pain.", ans:"de"},
+    {a:"Tu as assez", b:"amis au collège ?", ans:"d’"},
+    {a:"Le lundi, on a beaucoup", b:"heures de cours.", ans:"d’"},
+    {a:"Léo a trop", b:"jeux vidéo.", ans:"de"},
+    {a:"On n’a pas assez", b:"exercices pour l’interro.", ans:"d’"}
+  ];
+  const OPTS = ["beaucoup de","trop de","assez de","pas assez de","pas de","plus de"];
+  const LEVEL = {"beaucoup de":82,"trop de":100,"assez de":60,"pas assez de":30,"pas de":0,"plus de":0};
+  const S2 = [
+    {de:"Wir haben <b>zu viele</b> Hausaufgaben.", a:"On a", b:"devoirs.", ans:"trop de"},
+    {de:"Es gibt <b>keine</b> Musik-AG.", a:"Il n’y a", b:"club de musique.", ans:"pas de"},
+    {de:"Ich habe <b>nicht genug</b> Zeit.", a:"Je n’ai", b:"temps.", ans:"pas assez de"},
+    {de:"Es gibt <b>viele</b> AGs.", a:"Il y a", b:"clubs.", ans:"beaucoup de"},
+    {de:"Wir haben <b>kein</b> Brot <b>mehr</b>.", a:"On n’a", b:"pain.", ans:"plus de"},
+    {de:"Hast du <b>genug</b> Hefte?", a:"Tu as", b:"cahiers ?", ans:"assez de"}
+  ];
+  const S3 = [
+    {de:"Ich habe keine Geschwister.", words:["Je","n’","ai","pas","de","frères","et","sœurs."], extra:["des"]},
+    {de:"Wir haben keine Zeit mehr.", words:["On","n’","a","plus","de","temps."], extra:["pas","du"]},
+    {de:"Es gibt zu viele Schüler.", words:["Il","y","a","trop","d’","élèves."], extra:["de","des"]},
+    {de:"Wir haben nicht genug Bücher.", words:["Nous","n’","avons","pas","assez","de","livres."], extra:["les"]}
+  ];
+  const TOTAL = S1.length + S2.length + S3.length;
+  const STATIONS = ["de oder d’?","Wie viel?","Satzbau"];
+
+  // ---------- Zustand ----------
+  let station = 0, idx = 0, points = 0, missed = [], firstTry = true;
+  const stage = document.getElementById("stage");
+  const progress = document.getElementById("progress");
+
+  function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+  function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+  function joinFr(ws){let out="";ws.forEach((w,i)=>{if(i===0)out=w;else if(/’$/.test(ws[i-1]))out+=w;else out+=" "+w;});return out;}
+
+  function drawProgress(){
+    progress.innerHTML = STATIONS.map((n,i)=>{
+      const cls = i<station ? "done" : (i===station ? "now" : "");
+      return `<span class="step ${cls}">${i<station?"✓ ":""}${i+1}. ${n}</span>`;
+    }).join("");
+  }
+
+  function start(){
+    station=0; idx=0; points=0; missed=[]; drawProgress(); intro();
+  }
+  function intro(){
+    stage.innerHTML = `
+      <p class="task">So funktioniert’s</p>
+      <p>Du bearbeitest drei kurze Stationen. Jede Aufgabe, die du beim ersten Versuch richtig löst, bringt einen Punkt. Bei einem Fehler darfst du es noch einmal probieren.</p>
+      <div class="rule"><b>Merke:</b> Mengenangabe + <span class="de">de</span> / <span class="de">d’</span> + Nomen – ohne Artikel.<br>
+      <i>beaucoup de, trop de, assez de, ne … pas de, ne … plus de, ne … pas assez de</i></div>
+      <div class="row"><button class="primary" id="go">Los geht’s</button></div>`;
+    document.getElementById("go").onclick = ()=>{ render(); };
+    document.getElementById("go").focus();
+  }
+
+  function next(){
+    idx++;
+    const len = [S1,S2,S3][station].length;
+    if(idx>=len){ station++; idx=0; drawProgress(); }
+    if(station>2){ result(); return; }
+    render();
+  }
+
+  function render(){
+    firstTry = true; drawProgress();
+    if(station===0) renderS1(); else if(station===1) renderS2(); else renderS3();
+  }
+
+  function nextButton(){
+    return `<div class="row"><button class="primary" id="nx" hidden>Weiter</button></div>`;
+  }
+  function showNext(){
+    const b=document.getElementById("nx"); b.hidden=false; b.focus(); b.onclick=next;
+  }
+
+  // ---------- Station 1 ----------
+  function renderS1(){
+    const it=S1[idx];
+    stage.innerHTML = `
+      <p class="task">Station 1: Setze <span class="de">de</span> oder <span class="de">d’</span> ein.</p>
+      <p class="count">Satz ${idx+1} von ${S1.length}</p>
+      <p class="sentence" lang="fr">${esc(it.a)} <span class="gap" id="gap">&nbsp;</span> ${esc(it.b)}</p>
+      <div class="choices">
+        <button class="choice" data-v="de" lang="fr">de</button>
+        <button class="choice" data-v="d’" lang="fr">d’</button>
+      </div>
+      <p class="feedback" id="fb"></p>${nextButton()}`;
+    stage.querySelectorAll(".choice").forEach(btn=>btn.onclick=()=>{
+      const fb=document.getElementById("fb"), gap=document.getElementById("gap");
+      const word=it.b.split(" ")[0];
+      if(btn.dataset.v===it.ans){
+        btn.classList.add("right"); gap.textContent=it.ans; gap.classList.add("ok");
+        stage.querySelectorAll(".choice").forEach(b=>b.disabled=true);
+        if(firstTry) points++; else missed.push(`${it.a} <span class="fix">${it.ans}</span>${it.ans==="d’"?"":" "}${it.b}`);
+        fb.className="feedback ok";
+        fb.innerHTML = it.ans==="d’" ? `Richtig! <i lang="fr">${esc(word)}</i> beginnt mit Vokal oder stummem h.` : `Richtig! Vor einem Konsonanten bleibt es bei <i>de</i>.`;
+        showNext();
+      } else {
+        firstTry=false; btn.classList.add("wrong"); btn.disabled=true;
+        fb.className="feedback bad";
+        fb.innerHTML = `<span class="red">Pas tout à fait !</span> Schau dir den Anfang von <i lang="fr">${esc(word)}</i> an.`;
+      }
+    });
+  }
+
+  // ---------- Station 2 ----------
+  function glassSVG(){
+    return `<div class="glass" id="glass" aria-hidden="true"><svg viewBox="0 0 90 140">
+      <rect class="spill" x="4" y="122" width="82" height="10" rx="5"/>
+      <rect class="spill" x="10" y="14" width="70" height="12" rx="6"/>
+      <clipPath id="cl"><path d="M16 20 L74 20 L68 128 L22 128 Z"/></clipPath>
+      <rect class="water" id="water" x="0" y="128" width="90" height="0" clip-path="url(#cl)"/>
+      <path class="outline" d="M14 18 L76 18 L69 130 L21 130 Z"/>
+      <line class="mark" x1="18" x2="72" y1="${128-0.6*108}" y2="${128-0.6*108}"/>
+      <text class="marklabel" x="46" y="${124-0.6*108}">genug</text>
+    </svg></div>`;
+  }
+  function fill(level){
+    const w=document.getElementById("water"), g=document.getElementById("glass");
+    if(!w) return;
+    const h=Math.min(level,100)/100*108;
+    w.setAttribute("y",128-h); w.setAttribute("height",h);
+    g.classList.toggle("over", level>=100);
+  }
+  function renderS2(){
+    const it=S2[idx];
+    stage.innerHTML = `
+      <p class="task">Station 2: Welche Mengenangabe passt?</p>
+      <p class="count">Satz ${idx+1} von ${S2.length}</p>
+      <div class="duo">
+        <div>
+          <p class="german">${it.de}</p>
+          <p class="sentence" lang="fr">${esc(it.a)} <span class="gap" id="gap">&nbsp;&nbsp;&nbsp;</span> ${esc(it.b)}</p>
+        </div>
+        ${glassSVG()}
+      </div>
+      <div class="choices">${shuffle(OPTS).map(o=>`<button class="choice" data-v="${o}" lang="fr">${o}</button>`).join("")}</div>
+      <p class="feedback" id="fb"></p>${nextButton()}`;
+    stage.querySelectorAll(".choice").forEach(btn=>btn.onclick=()=>{
+      const fb=document.getElementById("fb"), gap=document.getElementById("gap");
+      if(btn.dataset.v===it.ans){
+        btn.classList.add("right"); gap.textContent=it.ans; gap.classList.add("ok");
+        stage.querySelectorAll(".choice").forEach(b=>b.disabled=true);
+        requestAnimationFrame(()=>fill(LEVEL[it.ans]));
+        if(firstTry) points++; else missed.push(`${it.a} <span class="fix">${it.ans}</span> ${it.b}`);
+        fb.className="feedback ok"; fb.textContent="Richtig!";
+        showNext();
+      } else {
+        firstTry=false; btn.classList.add("wrong"); btn.disabled=true;
+        fb.className="feedback bad";
+        fb.innerHTML = `<span class="red">Non !</span> Achte auf das markierte Wort im deutschen Satz.`;
+      }
+    });
+  }
+
+  // ---------- Station 3 ----------
+  function renderS3(){
+    const it=S3[idx];
+    const pool=shuffle(it.words.concat(it.extra)).map((w,i)=>({w,id:i}));
+    let chosen=[];
+    stage.innerHTML = `
+      <p class="task">Station 3: Bilde den französischen Satz.</p>
+      <p class="count">Satz ${idx+1} von ${S3.length} · Achtung: Es sind Wörter zu viel dabei!</p>
+      <p class="german">${esc(it.de)}</p>
+      <div class="answer" id="ans" lang="fr"></div>
+      <div class="choices" id="pool" lang="fr">${pool.map(p=>`<button class="tile" data-id="${p.id}">${esc(p.w)}</button>`).join("")}</div>
+      <p class="feedback" id="fb"></p>
+      <div class="row"><button class="secondary" id="check">Prüfen</button><button class="primary" id="nx" hidden>Weiter</button></div>`;
+    const ans=document.getElementById("ans"), poolEl=document.getElementById("pool"), fb=document.getElementById("fb");
+    let solved=false;
+    function drawAns(){
+      ans.innerHTML = chosen.map(p=>`<button class="tile" data-id="${p.id}">${esc(p.w)}</button>`).join("");
+      ans.querySelectorAll(".tile").forEach(t=>t.onclick=()=>{
+        if(solved) return;
+        const id=+t.dataset.id; chosen=chosen.filter(p=>p.id!==id);
+        poolEl.querySelector(`[data-id="${id}"]`).classList.remove("used"); drawAns();
+      });
+    }
+    poolEl.querySelectorAll(".tile").forEach(t=>t.onclick=()=>{
+      if(solved||t.classList.contains("used")) return;
+      t.classList.add("used"); chosen.push(pool.find(p=>p.id===+t.dataset.id)); drawAns();
+    });
+    document.getElementById("check").onclick=()=>{
+      if(solved) return;
+      const got=chosen.map(p=>p.w);
+      if(got.join("|")===it.words.join("|")){
+        solved=true; ans.classList.add("ok");
+        if(firstTry) points++; else missed.push(`<span class="fix">${esc(joinFr(it.words))}</span>`);
+        fb.className="feedback ok"; fb.innerHTML=`Richtig! <i lang="fr">${esc(joinFr(it.words))}</i>`;
+        document.getElementById("check").hidden=true; showNext();
+      } else {
+        firstTry=false; ans.classList.remove("bad"); void ans.offsetWidth; ans.classList.add("bad");
+        fb.className="feedback bad";
+        fb.innerHTML = got.length===0 ? "Tippe zuerst Wörter an." :
+          `<span class="red">Presque !</span> Tipp: <i>ne</i> und <i>pas/plus</i> umschließen das Verb, danach kommt <i>de</i> – ohne Artikel.`;
+      }
+    };
+  }
+
+  // ---------- Ergebnis ----------
+  function result(){
+    drawProgress();
+    const pct=points/TOTAL;
+    const msg = pct>=0.9 ? "Excellent ! Du beherrschst die Mengenangaben." :
+                pct>=0.7 ? "Très bien ! Nur noch ein paar Kleinigkeiten." :
+                pct>=0.5 ? "Pas mal ! Schau dir die Regel noch einmal an." :
+                "Courage ! Lies die Regel auf deinem Grammatikblatt und versuch es noch einmal.";
+    stage.innerHTML = `
+      <p class="task">Fertig!</p>
+      <span class="score">${points} / ${TOTAL}</span>
+      <p>${msg}</p>
+      ${missed.length ? `<p class="count" style="margin-top:14px">Diese Sätze hast du nicht beim ersten Versuch geschafft:</p>
+        <ul class="review" lang="fr">${missed.map(m=>`<li>${m}</li>`).join("")}</ul>` : ""}
+      <div class="rule"><b>Merke:</b> Mengenangabe + <span class="de">de</span> + Nomen (ohne Artikel). Vor Vokal und stummem h: <span class="de">d’</span>.</div>
+      <div class="row"><button class="primary" id="again">Noch einmal üben</button></div>`;
+    progress.querySelectorAll(".step").forEach(s=>{s.classList.remove("now");s.classList.add("done");});
+    document.getElementById("again").onclick=start;
+  }
+
+  start();
+})();
+</script>
+</body>
+</html>
