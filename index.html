@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernen – mggboe</title>
+<meta name="description" content="Interaktive Übungen mit Selbstkontrolle für Französisch und Ethik.">
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/">← Zur Startseite</a>
+  <header>
+    <h1>Lernen</h1>
+    <p>Interaktive Übungen zum Wiederholen und zur Vorbereitung auf Klassenarbeiten. Alle Aufgaben haben eine Selbstkontrolle, so dass du sofort siehst, was schon sitzt.</p>
+  </header>
+
+  <div class="controls">
+    <label class="searchbox">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input class="search" id="suche" type="search" placeholder="Übung suchen, z. B. Infinitiv, Klasse 10 …" aria-label="Übungen durchsuchen" autocomplete="off">
+      <span class="kbd">/</span>
+    </label>
+    <div id="chips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+  </div>
+
+  <main id="katalog"></main>
+  <p class="empty" id="leer">Keine Übung gefunden.</p>
+
+  <footer><a href="/">mggboe.github.io</a> · Lernen</footer>
+</div>
+
+<script src="/katalog.js"></script>
+<script>
+  Katalog.init({
+    chips: true,
+    sektionen: [
+      { titel: "Französisch", filter: e => e.bereich === "lernen" && e.fach === "Französisch" },
+      { titel: "Ethik",       filter: e => e.bereich === "lernen" && e.fach === "Ethik" },
+    ],
+  });
+</script>
+</body>
+</html>
