@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyse : exercices</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm school workbook – short tasks, instant feedback, German instructions, French texts.
+   IDEA: the student's marked-up text sheet: highlighter colours, margin line numbers, a red correction pen.
+   PICTURE: the short commentary itself with line numbers, which the student colours sentence by sentence.
+   COLOUR and TYPE: bleu République band as in the course's other exercises, highlighter pastels, red for corrections; Archivo + Source Sans 3.
+   LAYOUT: blue band with title and score, tab row, one exercise at a time in a single readable column. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1424);--page:light-dark(#f4f6fb,#141d33);--ink:light-dark(#141a2b,#e9ecf5);--mute:light-dark(#566079,#a3acc4);
+--blue:light-dark(#1d3f8f,#8fb0ff);--band:#1d3f8f;--red:light-dark(#c8102e,#ff6b7f);--line:light-dark(#d5dbe8,#2b3654);
+--ok:light-dark(#18794e,#5fd49a);--okbg:light-dark(#e3f5eb,#123526);--ko:light-dark(#b42318,#ff8a80);--kobg:light-dark(#fdeceb,#3a1717);
+--c0:light-dark(#e6e6e6,#3a3f4b);--c1:light-dark(#d6e8ff,#1d3a66);--c2:light-dark(#ffe28a,#5a4a10);--c3:light-dark(#c9f0d4,#174a2b);--c4:light-dark(#ffd0d6,#5a1f29);--c5:light-dark(#e3d4ff,#3b2a66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Archivo,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+header{background:var(--band);color:#fff;padding:clamp(24px,4vw,44px) max(5vw,16px) 22px}
+header .in{max-width:900px;margin:auto;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(28px,4.4vw,44px);font-weight:800}
+header p{margin:8px 0 0;color:#d6def3;max-width:60ch}
+.score{background:#fff;color:#1d3f8f;border-radius:12px;padding:10px 16px;font-weight:700;white-space:nowrap}
+.score b{font-family:Archivo;font-size:26px;color:#c8102e}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:900px;margin:auto;padding:8px max(5vw,16px) 0;overflow-x:auto}
+nav a{flex:none;padding:10px 14px 12px;color:var(--mute);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+nav a[aria-current]{color:var(--blue);border-color:var(--red)}
+nav a .d{color:var(--ok);margin-left:4px}
+main{max-width:900px;margin:auto;padding:28px max(5vw,16px) 64px}
+section{display:none}section.on{display:block}
+h2{font-size:30px;margin-bottom:6px}
+.task{color:var(--mute);margin:0 0 20px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 18px;border-radius:10px;border:1.5px solid var(--blue);background:var(--blue);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--blue)}
+button:focus-visible,.sent:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.res{font-weight:700}
+/* quiz */
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:var(--page)}
+.q p{margin:0 0 10px;font-weight:600}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;font-weight:400;background:var(--bg);color:var(--ink);border-color:var(--line)}
+.opts button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+.opts button.ko{background:var(--kobg);border-color:var(--ko);color:var(--ko)}
+.fb{margin-top:10px;font-size:16px}.fb.ok{color:var(--ok)}.fb.ko{color:var(--ko)}
+/* text sheet */
+.sheet{background:var(--page);border:1px solid var(--line);border-radius:12px;padding:18px 18px 18px 8px;overflow-x:auto}
+.sheet h3{margin:0 0 10px 44px;font:700 18px "Source Sans 3",sans-serif}
+.ln{display:grid;grid-template-columns:36px auto;gap:8px;line-height:2.1;white-space:nowrap}
+.ln i{font-style:normal;color:var(--mute);font-size:13px;text-align:right}
+.sent{border-radius:4px;padding:3px 1px;cursor:pointer;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.sent:hover{outline:1.5px dashed var(--mute)}
+.sent[data-c="0"]{background:var(--c0)}.sent[data-c="1"]{background:var(--c1)}.sent[data-c="2"]{background:var(--c2)}.sent[data-c="3"]{background:var(--c3)}.sent[data-c="4"]{background:var(--c4)}.sent[data-c="5"]{background:var(--c5)}
+.sent.wrong{text-decoration:underline wavy var(--ko) 2px;text-underline-offset:5px}
+.pal{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.pal button{background:var(--bg);color:var(--ink);border-color:var(--line);font-weight:600;display:flex;align-items:center;gap:8px}
+.pal button .sw{width:18px;height:18px;border-radius:4px;border:1px solid var(--line)}
+.pal button[aria-pressed=true]{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
+.ref{font-size:15px;color:var(--mute);margin-top:12px}
+/* puzzle */
+ol.pz{list-style:none;padding:0;margin:0;display:grid;gap:8px;counter-reset:p}
+ol.pz li{display:grid;grid-template-columns:32px 1fr auto;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);counter-increment:p}
+ol.pz li::before{content:counter(p);font-family:Archivo;color:var(--blue);text-align:center}
+ol.pz li.ok{border-color:var(--ok);background:var(--okbg)}ol.pz li.ko{border-color:var(--ko);background:var(--kobg)}
+ol.pz .mv{display:flex;gap:4px}
+ol.pz .mv button{min-width:44px;padding:0;background:transparent;color:var(--blue)}
+/* errors */
+.chk{display:grid;gap:8px}
+.chk label{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:var(--bg)}
+.chk input{width:22px;height:22px;margin-top:2px;accent-color:var(--blue);flex:none}
+.chk label.ok{border-color:var(--ok);background:var(--okbg)}.chk label.ko{border-color:var(--ko);background:var(--kobg)}
+.chk label small{display:block;color:var(--mute);font-size:15px}
+blockquote{margin:0 0 18px;padding:14px 18px;border-left:4px solid var(--red);background:var(--page);border-radius:0 10px 10px 0;font-style:italic}
+.model{margin-top:18px;padding:14px 18px;border:1.5px solid var(--ok);border-radius:10px;background:var(--okbg)}
+.model p{margin:0 0 8px}
+footer{color:var(--mute);font-size:14px;text-align:center;padding:0 16px 32px}
+@media(max-width:600px){.sheet{padding:14px 12px 14px 0}.ln{grid-template-columns:28px auto;font-size:15.5px}.sheet h3{margin-left:36px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in">
+ <div><h1>Analyse eines Sachtexts : exercices</h1>
+ <p>Vier kurze Übungen mit Selbstkontrolle. Arbeite mit dem Infoblatt zum Vorgehen und dem Blatt „Analyse“.</p></div>
+ <div class="score" aria-live="polite">Score total <b id="tot">0</b> / <span id="max">0</span></div>
+</div></header>
+<nav><div class="scroll" id="tabs"></div></nav>
+<main>
+
+<section id="operatoren">
+ <h2>Operatoren verstehen</h2>
+ <p class="task">Was verlangt die Aufgabe? Wähle die passende Antwort.</p>
+ <div id="op"></div>
+ <div class="btns"><button class="ghost" data-reset="op">Recommencer</button><span class="res" id="op-res"></span></div>
+</section>
+
+<section id="markieren">
+ <h2>Den Text markieren</h2>
+ <p class="task">Wähle eine Farbe und klicke dann auf die passenden Sätze. Jeder Satz bekommt genau eine Farbe.</p>
+ <div class="pal" id="pal" role="group" aria-label="Kategorie wählen"></div>
+ <div class="sheet" id="sheet"></div>
+ <div class="btns"><button data-check="mk">Vérifier</button><button class="ghost" data-sol="mk">Solution</button><button class="ghost" data-reset="mk">Recommencer</button><span class="res" id="mk-res"></span></div>
+</section>
+
+<section id="puzzle">
+ <h2>Analyse-Puzzle</h2>
+ <p class="task">Diese Analyse des Textes « Voter, une obligation ? » ist durcheinandergeraten. Bringe die Sätze mit den Pfeilen in die richtige Reihenfolge: Einleitung – Hauptteil – Schluss. Tipp: Achte auf die Konnektoren und die Zeilenangaben.</p>
+ <ol class="pz" id="pz"></ol>
+ <div class="btns"><button data-check="pz">Vérifier</button><button class="ghost" data-sol="pz">Solution</button><button class="ghost" data-reset="pz">Recommencer</button><span class="res" id="pz-res"></span></div>
+</section>
+
+<section id="fehler">
+ <h2>Fehler finden</h2>
+ <p class="task">Ein Schüler hat den Text « Voter, une obligation ? » so analysiert. Was ist an seiner Analyse nicht gelungen? Kreuze <b>alle</b> zutreffenden Punkte an.</p>
+ <blockquote id="weak"></blockquote>
+ <div class="chk" id="er"></div>
+ <div class="btns"><button data-check="er">Vérifier</button><button class="ghost" data-reset="er">Recommencer</button><span class="res" id="er-res"></span></div>
+ <div id="er-model"></div>
+</section>
+
+</main>
+<footer>Texte für den Unterricht verfasst · Stand: Dezember 2026</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- data ---------- */
+const OPS=[
+ ["« Analysez comment l'auteur essaie de convaincre le lecteur. »",["Die Mittel des Autors herausarbeiten und ihre Wirkung erklären.","Den Text in eigenen Worten zusammenfassen.","Die eigene Meinung zum Thema begründen."],"Bei « analysez comment » geht es um das Wie: Mittel + Beleg + Wirkung."],
+ ["« Dégagez les arguments de l'auteur. »",["Die Argumente herausarbeiten und in ihrer Reihenfolge darstellen.","Die Argumente bewerten und kritisieren.","Eigene Gegenargumente finden."],"« Dégager » heißt herausarbeiten – nicht bewerten."],
+ ["« Résumez l'idée centrale du texte. »",["Die Hauptaussage kurz wiedergeben.","Die Stilmittel des Textes untersuchen.","Den Autor charakterisieren."],"« Résumer » heißt kurz und knapp zusammenfassen."],
+ ["« Comparez la position des deux auteurs. »",["Gemeinsamkeiten und Unterschiede aufzeigen.","Nur die Unterschiede nennen.","Entscheiden, welcher Autor recht hat."],"Ein Vergleich nennt Gemeinsamkeiten und Unterschiede."],
+ ["« Expliquez pourquoi l'auteur critique les partis. »",["Die Gründe und Ursachen verständlich machen.","Möglichst viele Zitate sammeln.","Die Kritik des Autors bewerten."],"« Expliquer » stellt das Warum in den Vordergrund."],
+ ["Welche Aufgabe passt eher zu einem Romanauszug als zu einem Kommentar?",["« Caractérisez le personnage principal. »","« Dégagez les arguments de l'auteur. »","« Analysez comment l'auteur essaie de convaincre le lecteur. »"],"Personen charakterisiert man vor allem in literarischen Texten."],
+ ["Welcher Satz gehört NICHT in eine Analyse?",["« Je pense que l'auteur a raison. »","« Avec cette question, l'auteur fait réagir le lecteur. »","« À la ligne 4, l'auteur donne un premier argument. »"],"Die eigene Meinung gehört in den Kommentar, nicht in die Analyse."]
+];
+const CATS=[["point de départ","Ausgangssituation / Frage"],["thèse","Meinung des Autors"],["argument","Begründung"],["contre-argument","Gegenseite"],["proposition","Lösung"],["appel","Aufruf an den Leser"]];
+// sentences with their category
+const SENT=[["En Belgique, voter est obligatoire pour les élections nationales.",0],["Faut-il faire la même chose en France ?",0],["Je ne le pense pas.",1],["D'abord, voter est un droit, pas un devoir.",2],["Personne ne doit être forcé à donner son avis.",2],["Ensuite, une obligation ne rend pas les gens plus intéressés par la politique : on peut aussi voter sans réfléchir.",2],["Bien sûr, l'abstention est un problème.",3],["Mais pour la combattre, il faut expliquer la politique aux jeunes, dès l'école.",4],["Alors, informons au lieu d'obliger !",5]];
+// fixed lines: [[sentenceIndex, text], …]
+const LINES=[
+ [[0,"En Belgique, voter est obligatoire pour les"]],
+ [[0,"élections nationales."],[1," Faut-il faire la même"]],
+ [[1,"chose en France ?"],[2," Je ne le pense pas."]],
+ [[3,"D'abord, voter est un droit, pas un devoir."]],
+ [[4,"Personne ne doit être forcé à donner son avis."]],
+ [[5,"Ensuite, une obligation ne rend pas les gens"]],
+ [[5,"plus intéressés par la politique : on peut"]],
+ [[5,"aussi voter sans réfléchir."]],
+ [[6,"Bien sûr, l'abstention est un problème."],[7," Mais"]],
+ [[7,"pour la combattre, il faut expliquer la"]],
+ [[7,"politique aux jeunes, dès l'école."]],
+ [[8,"Alors, informons au lieu d'obliger !"]]
+];
+const PZ=[
+ "Le texte « Voter, une obligation ? » est un court commentaire. L'auteur y explique pourquoi il est contre le vote obligatoire en France.",
+ "D'abord, il présente la situation en Belgique et pose une question au lecteur (l. 1–3).",
+ "Ensuite, il donne un premier argument : voter est un droit, pas un devoir (l. 4–5).",
+ "De plus, il explique qu'une obligation ne rend pas les gens plus intéressés par la politique (l. 6–8).",
+ "Puis, il reprend un contre-argument : l'abstention est un problème. Mais il propose une autre solution : expliquer la politique à l'école (l. 9–11).",
+ "Enfin, il s'adresse directement aux lecteurs avec l'impératif « informons » (l. 12). Ainsi, il les invite à agir.",
+ "Pour conclure, on peut dire que l'auteur utilise des arguments clairs et une proposition concrète pour convaincre le lecteur."
+];
+const WEAK="Dans ce texte, l'auteur parle du vote obligatoire. En Belgique, voter est obligatoire. L'auteur dit que voter est un droit. Il dit aussi qu'on peut voter sans réfléchir. Il dit que l'abstention est un problème. Je pense qu'il a raison, parce que les jeunes ne s'intéressent pas à la politique.";
+const ER=[
+ ["Die Einleitung ist unvollständig.",true,"Es fehlen Titel, Textsorte und die These des Autors."],
+ ["Der Text fasst nur zusammen und erklärt keine Wirkung.",true,"Es fehlt das „Warum“: Was will der Autor mit seinen Argumenten erreichen?"],
+ ["Es fehlen Zeilenangaben.",true,"Jede Aussage sollte mit einer Zeile belegt werden, z. B. (l. 4)."],
+ ["Die Analyse enthält eine eigene Meinung.",true,"« Je pense qu'il a raison » gehört in einen Kommentar, nicht in die Analyse."],
+ ["„dit“ wird ständig wiederholt, Konnektoren fehlen.",true,"Besser: affirme, explique, souligne … und d'abord, ensuite, enfin."],
+ ["Es fehlt ein Schluss.",true,"Der letzte Satz ist eine Meinung, keine Bilanz."],
+ ["Die Analyse ist zu lang.",false,"Nein – sie ist eher zu kurz."],
+ ["Die Analyse gibt den Inhalt des Textes falsch wieder.",false,"Nein – die Informationen stimmen, aber sie werden nur aufgezählt."],
+ ["Es wird zu viel zitiert.",false,"Nein – es wird gar nicht zitiert."]
+];
+
+/* ---------- score & tabs ---------- */
+const TABS=[["operatoren","Operatoren"],["markieren","Markieren"],["puzzle","Puzzle"],["fehler","Fehler finden"]];
+const KEY={op:"operatoren",mk:"markieren",pz:"puzzle",er:"fehler"};
+const MAX={op:OPS.length,mk:SENT.length,pz:PZ.length,er:ER.length};
+const best={};
+$("#max").textContent=Object.values(MAX).reduce((a,b)=>a+b,0);
+function score(k,n){best[k]=Math.max(best[k]||0,n);$("#tot").textContent=Object.values(best).reduce((a,b)=>a+b,0);renderTabs()}
+function renderTabs(){const cur=location.hash.slice(1)||TABS[0][0];
+ $("#tabs").innerHTML=TABS.map(([h,t])=>{const k=Object.keys(KEY).find(x=>KEY[x]===h);const full=best[k]===MAX[k];
+  return `<a href="#${h}"${h===cur?' aria-current="page"':''}>${t}${full?'<span class="d">✓</span>':''}</a>`}).join("")}
+function route(){const id=TABS.some(t=>t[0]===location.hash.slice(1))?location.hash.slice(1):TABS[0][0];
+ document.querySelectorAll("main section").forEach(s=>s.classList.toggle("on",s.id===id));renderTabs()}
+addEventListener("hashchange",()=>{route();scrollTo({top:0})});
+
+/* ---------- operators ---------- */
+function op(){let pts=0,done=0;const box=$("#op");$("#op-res").textContent="";
+ box.innerHTML=OPS.map((q,i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${esc(q[0])}</p><div class="opts">${shuffle(q[1].map((t,j)=>[t,j])).map(([t,j])=>`<button data-j="${j}">${esc(t)}</button>`).join("")}</div><div class="fb" aria-live="polite"></div></div>`).join("");
+ box.onclick=e=>{const b=e.target.closest(".opts button");if(!b||b.disabled)return;const q=b.closest(".q"),i=+q.dataset.i,ok=b.dataset.j==="0";
+  q.querySelectorAll(".opts button").forEach(x=>{x.disabled=true;if(x.dataset.j==="0")x.classList.add("ok")});if(!ok)b.classList.add("ko");
+  const fb=q.querySelector(".fb");fb.className="fb "+(ok?"ok":"ko");fb.textContent=(ok?"✓ Richtig. ":"✗ Nicht ganz. ")+OPS[i][2];
+  if(ok)pts++;done++;if(done===OPS.length){$("#op-res").textContent=`Ergebnis: ${pts} / ${OPS.length}`;score("op",pts)}}}
+
+/* ---------- marking ---------- */
+let active=1;const marks=Array(SENT.length).fill(null);
+function pal(){$("#pal").innerHTML=CATS.map(([f,d],i)=>`<button aria-pressed="${i===active}" data-cat="${i}"><span class="sw" style="background:var(--c${i})"></span>${esc(f)} <small style="color:var(--mute);font-weight:400">(${esc(d)})</small></button>`).join("")}
+function sheet(){ $("#sheet").innerHTML=`<h3>Voter, une obligation&nbsp;?</h3>`+LINES.map((segs,i)=>`<div class="ln"><i>${(i+1)%5===0||i===0?i+1:""}</i><span>${segs.map(([s,t])=>`<span class="sent" tabindex="0" role="button" data-s="${s}"${marks[s]!==null?` data-c="${marks[s]}"`:""}>${esc(t)}</span>`).join("")}</span></div>`).join("")+`<p class="ref">Kommentar – für den Unterricht verfasst</p>`}
+function paint(s){marks[s]=marks[s]===active?null:active;sheet();$("#mk-res").textContent=""}
+$("#pal").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;active=+b.dataset.cat;pal()});
+$("#sheet").addEventListener("click",e=>{const s=e.target.closest(".sent");if(s)paint(+s.dataset.s)});
+$("#sheet").addEventListener("keydown",e=>{const s=e.target.closest(".sent");if(s&&(e.key==="Enter"||e.key===" ")){e.preventDefault();paint(+s.dataset.s);document.querySelector(`.sent[data-s="${s.dataset.s}"]`)?.focus()}});
+const mk={check(){let n=0;SENT.forEach(([,c],i)=>{if(marks[i]===c)n++});sheet();
+  document.querySelectorAll(".sent").forEach(el=>{const i=+el.dataset.s;if(marks[i]!==null&&marks[i]!==SENT[i][1])el.classList.add("wrong")});
+  const empty=marks.filter(m=>m===null).length;
+  $("#mk-res").textContent=`${n} / ${SENT.length} Sätze richtig markiert`+(empty?` – ${empty} noch ohne Farbe`:"")+(n<SENT.length?". Falsche Sätze sind rot unterschlängelt.":" – Bravo !");score("mk",n)},
+ sol(){SENT.forEach(([,c],i)=>marks[i]=c);sheet();$("#mk-res").textContent="Lösung angezeigt."},
+ reset(){marks.fill(null);sheet();$("#mk-res").textContent=""}};
+
+/* ---------- puzzle ---------- */
+let order=[];
+function pzDraw(){$("#pz").innerHTML=order.map((k,i)=>`<li data-k="${k}"><span>${esc(PZ[k])}</span><span class="mv"><button class="ghost" data-up="${i}" aria-label="nach oben"${i===0?" disabled":""}>↑</button><button class="ghost" data-down="${i}" aria-label="nach unten"${i===order.length-1?" disabled":""}>↓</button></span></li>`).join("");$("#pz-res").textContent=""}
+$("#pz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;let i,j;
+ if(b.dataset.up!==undefined){i=+b.dataset.up;j=i-1}else{i=+b.dataset.down;j=i+1}
+ [order[i],order[j]]=[order[j],order[i]];pzDraw();document.querySelector(`#pz [data-${b.dataset.up!==undefined?"up":"down"}="${j}"]`)?.focus()});
+const pz={check(){let n=0;document.querySelectorAll("#pz li").forEach((li,i)=>{const ok=+li.dataset.k===i;if(ok)n++;li.classList.add(ok?"ok":"ko")});
+  $("#pz-res").textContent=n===PZ.length?"Bravo ! Alles in der richtigen Reihenfolge.":`${n} / ${PZ.length} Sätze an der richtigen Stelle.`;score("pz",n)},
+ sol(){order=PZ.map((_,i)=>i);pzDraw();document.querySelectorAll("#pz li").forEach(li=>li.classList.add("ok"));$("#pz-res").textContent="Lösung angezeigt."},
+ reset(){do{order=shuffle(PZ.map((_,i)=>i))}while(order.every((k,i)=>k===i));pzDraw()}};
+
+/* ---------- errors ---------- */
+$("#weak").textContent=WEAK;
+const er={reset(){$("#er").innerHTML=ER.map(([t],i)=>`<label id="erl${i}"><input type="checkbox" id="erc${i}"><span>${esc(t)}<small></small></span></label>`).join("");$("#er-res").textContent="";$("#er-model").innerHTML=""},
+ check(){let n=0;ER.forEach(([,right,why],i)=>{const on=$("#erc"+i).checked,ok=on===right;if(ok)n++;const l=$("#erl"+i);l.classList.remove("ok","ko");l.classList.add(ok?"ok":"ko");l.querySelector("small").textContent=(right?"Trifft zu. ":"")+why});
+  $("#er-res").textContent=`${n} / ${ER.length} richtig eingeschätzt`;score("er",n);
+  $("#er-model").innerHTML=`<div class="model"><p><b>So könnte eine bessere Analyse aussehen:</b></p>${PZ.map(p=>`<p>${esc(p)}</p>`).join("")}</div>`}};
+
+/* ---------- wire up ---------- */
+const CTL={mk,pz,er};
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.check)CTL[b.dataset.check].check();
+ if(b.dataset.sol)CTL[b.dataset.sol].sol();
+ if(b.dataset.reset){b.dataset.reset==="op"?op():CTL[b.dataset.reset].reset()}});
+op();pal();mk.reset();pz.reset();er.reset();route();
+}
+</script>
+</body>
+</html>
